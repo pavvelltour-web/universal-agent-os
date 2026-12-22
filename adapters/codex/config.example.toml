@@ -1,0 +1,57 @@
+# Universal Agent OS — OpenAI Codex Global Configuration Template
+# Copy or merge into ~/.codex/config.toml (Linux/macOS/WSL) or %USERPROFILE%\.codex\config.toml (Windows).
+#
+# CRITICAL RULE:
+#   `model_context_window` and `model_auto_compact_token_limit` MUST remain at the
+#   ROOT top-level (BEFORE any [section]). Placing them inside [profiles.*] triggers
+#   a `configWarning` in `codex app-server` and silently reverts context to 200k-272k!
+#
+# TIP: Run `codex models` or inspect `~/.codex/models_cache.json` to confirm the exact
+#      model slugs available on your OpenAI plan and update only the 4 profiles below.
+
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+model_verbosity = "medium"
+model_reasoning_summary = "concise"
+
+# Lock 1,000,000-token context window globally (inherited by all project workspaces)
+model_context_window = 1000000
+model_auto_compact_token_limit = 900000
+tool_output_token_limit = 16000
+
+# ── 4-Tier Unit-Economics Profiles ──────────────────────────────────────────────
+
+[profiles.fast]
+# Tier 0: file discovery, grep sweeps, log triage, simple boilerplate
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
+model_reasoning_summary = "concise"
+
+[profiles.worker]
+# Tier 1: parallel subagents, focused read-only codebase surveys, routine tests
+model = "gpt-6.1-terra"
+model_reasoning_effort = "high"
+model_reasoning_summary = "concise"
+
+[profiles.builder]
+# Tier 2 (Default): everyday multi-file feature implementation, APIs, dashboards
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+model_reasoning_summary = "concise"
+
+[profiles.critic]
+# Tier 3: hard architecture, SQL/RLS/security audits, mandatory independent Critic
+model = "gpt-6.3-astra"
+model_reasoning_effort = "xhigh"
+model_reasoning_summary = "detailed"
+
+# ── Shared MCP Servers (Local Hybrid RAG + Live Official Docs) ──────────────────
+
+[mcp_servers.universal-agent-rag]
+url = "http://127.0.0.1:8765/mcp"
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.openaiDeveloperDocs]
+url = "https://developers.openai.com/mcp"

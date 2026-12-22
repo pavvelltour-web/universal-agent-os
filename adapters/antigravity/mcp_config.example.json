@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "universal-agent-rag": {
+      "serverUrl": "http://127.0.0.1:8765/mcp"
+    },
+    "openaiDeveloperDocs": {
+      "serverUrl": "https://developers.openai.com/mcp"
+    }
+  }
+}

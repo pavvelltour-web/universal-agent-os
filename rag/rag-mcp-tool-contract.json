@@ -1,0 +1,134 @@
+{
+  "server_name": "universal-agent-rag",
+  "version": "1.1.0",
+  "description": "Shared local MCP server contract exposing hybrid semantic + lexical knowledge search and lesson memory across Antigravity, Claude Code, and Codex.",
+  "tools": [
+    {
+      "name": "knowledge_search",
+      "description": "Hybrid dense + BM25 + cross-encoder search over curated engineering rules, playbooks, postmortems, ADRs, project topics, and patterns.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["query"],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 500
+          },
+          "stacks": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Active stacks (server automatically unions with 'universal')."
+          },
+          "doc_types": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "project_id": {
+            "type": ["string", "null"],
+            "description": "Optional active project scope; omit or null to restrict strictly to 'universal' chunks."
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "skill_lookup",
+      "description": "Finds matching installed/custom skills and returns their SKILL.md trigger card plus relevant reference chunks.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task_description"],
+        "properties": {
+          "task_description": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          },
+          "harness": {
+            "type": "string",
+            "enum": ["all", "antigravity", "claude-code", "codex"],
+            "default": "all"
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8,
+            "default": 3
+          }
+        }
+      }
+    },
+    {
+      "name": "reindex_status",
+      "description": "Returns corpus stats (chunk count, indexed files, scopes, last reindex timestamp, secret-scrub blocked files).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "save_lesson",
+      "description": "Scrubs, saves a concise verified root cause, postmortem, or ADR as Markdown, and immediately indexes it into Hybrid RAG.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["project_id", "title", "content"],
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 160
+          },
+          "content": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 4000
+          },
+          "tags": {
+            "type": "string",
+            "maxLength": 200,
+            "default": ""
+          }
+        }
+      }
+    },
+    {
+      "name": "search_memory",
+      "description": "Hybrid search focused on saved engineering lessons, bug postmortems, ADRs, and project topics.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["query"],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 500
+          },
+          "project_id": {
+            "type": ["string", "null"]
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 5
+          }
+        }
+      }
+    }
+  ]
+}

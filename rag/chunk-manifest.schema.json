@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-agent-os.local/schemas/chunk-manifest.schema.json",
+  "title": "Universal Agent OS RAG Chunk Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "chunk_id",
+    "doc_type",
+    "source_path",
+    "source_hash",
+    "heading_path",
+    "stacks",
+    "harnesses",
+    "confidentiality",
+    "trust_level",
+    "updated_at",
+    "content"
+  ],
+  "properties": {
+    "chunk_id": {
+      "type": "string",
+      "minLength": 8,
+      "description": "Deterministic ID derived from source_path + chunk_index + source_hash prefix."
+    },
+    "doc_type": {
+      "type": "string",
+      "enum": [
+        "rule",
+        "playbook",
+        "skill_card",
+        "skill_reference",
+        "project_topic",
+        "ci_cd_runbook",
+        "adr",
+        "postmortem",
+        "code_pattern",
+        "api_contract",
+        "external_doc"
+      ]
+    },
+    "source_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relative canonical path inside the knowledge corpus."
+    },
+    "source_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 hex digest of the source file for incremental sync."
+    },
+    "heading_path": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Markdown heading breadcrumbs, e.g. ['02. Architecture', '4. Database & Concurrency']."
+    },
+    "stacks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "universal",
+          "typescript",
+          "react",
+          "react-native",
+          "nestjs",
+          "nextjs",
+          "python",
+          "go",
+          "rust",
+          "kotlin",
+          "swift",
+          "postgresql",
+          "postgis",
+          "security",
+          "devops",
+          "rag",
+          "dashboard-ui"
+        ]
+      }
+    },
+    "harnesses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["all", "antigravity", "claude-code", "codex"]
+      }
+    },
+    "skill_id": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+      "description": "Skill name when doc_type is skill_card or skill_reference."
+    },
+    "severity": {
+      "type": ["string", "null"],
+      "enum": ["P0", "P1", "P2", "info", null]
+    },
+    "confidentiality": {
+      "type": "string",
+      "enum": ["universal", "project_internal"]
+    },
+    "project_id": {
+      "type": ["string", "null"],
+      "description": "Required when confidentiality is project_internal; null for universal chunks."
+    },
+    "trust_level": {
+      "type": "string",
+      "enum": ["curated_internal", "untrusted_external"]
+    },
+    "language": {
+      "type": "string",
+      "enum": ["en", "ru", "mixed"],
+      "default": "mixed"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "content": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 12000
+    }
+  }
+}

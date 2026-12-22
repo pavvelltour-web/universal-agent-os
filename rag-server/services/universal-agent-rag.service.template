@@ -1,0 +1,19 @@
+[Unit]
+Description=Universal Agent OS — Shared Local Hybrid RAG MCP Server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory="__RAG_SERVER_DIR__"
+Environment="PYTHONUTF8=1"
+Environment="RAG_HOST=127.0.0.1"
+Environment="RAG_PORT=8765"
+Environment="AGENT_OS_ROOT=__AGENT_OS_ROOT__"
+Environment="RAG_DATA_DIR=__RAG_DATA_DIR__"
+Environment="FASTEMBED_CACHE_PATH=__RAG_DATA_DIR__/models"
+ExecStart="__VENV_PYTHON__" -u "__RAG_SERVER_DIR__/server.py" --serve
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

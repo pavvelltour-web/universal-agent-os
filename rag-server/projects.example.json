@@ -1,0 +1,16 @@
+{
+  "projects": [
+    {
+      "project_id": "my-saas-app",
+      "root": "~/dev/my-saas-app/docs",
+      "prefix": "projects/my-saas-app",
+      "max_depth": 5
+    },
+    {
+      "project_id": "my-python-service",
+      "root": "~/dev/my-python-service",
+      "prefix": "projects/my-python-service",
+      "max_depth": 4
+    }
+  ]
+}

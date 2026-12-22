@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "path": "~/agent-os/universal-agent-os/skills"
+    },
+    {
+      "path": "~/agent-os/custom-skills"
+    }
+  ]
+}

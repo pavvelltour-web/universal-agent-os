@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.universal-agent-os.rag</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__VENV_PYTHON__</string>
+    <string>-u</string>
+    <string>__RAG_SERVER_DIR__/server.py</string>
+    <string>--serve</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__RAG_SERVER_DIR__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PYTHONUTF8</key>
+    <string>1</string>
+    <key>RAG_HOST</key>
+    <string>127.0.0.1</string>
+    <key>RAG_PORT</key>
+    <string>8765</string>
+    <key>AGENT_OS_ROOT</key>
+    <string>__AGENT_OS_ROOT__</string>
+    <key>RAG_DATA_DIR</key>
+    <string>__RAG_DATA_DIR__</string>
+    <key>FASTEMBED_CACHE_PATH</key>
+    <string>__RAG_DATA_DIR__/models</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>__RAG_DATA_DIR__/rag-server.log</string>
+  <key>StandardErrorPath</key>
+  <string>__RAG_DATA_DIR__/rag-server.err.log</string>
+</dict>
+</plist>
