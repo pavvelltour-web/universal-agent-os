@@ -8,7 +8,7 @@ This document explains how Universal Agent OS eliminates rule truncation, contex
 
 | Layer | Location | Size Budget | Loaded When | Purpose |
 |---|---|---|---|---|
-| **Layer 0 (Always-On Router)** | `adapters/*/AGENTS.md` / `CLAUDE.md` | **< 4 KB** (`< 24 KB` cap) | Every session | Core invariants, 4-tier model routing, conflict precedence, index of modules |
+| **Layer 0 (Always-On Router)** | `adapters/*/AGENTS.md` / `CLAUDE.md` | **< 4.5 KB** (`< 24 KB` cap) | Every session | Core invariants, 4-tier model routing, conflict precedence, index of modules |
 | **Layer 1 (On-Demand Doctrine & Skills)** | `rules/01..08`, `playbooks/01..05`, `skills/*/SKILL.md` (10 skills) | Loaded selectively | Only when task matches trigger | Deep FP+OOP limits, concurrency, OWASP/SSRF, dashboards, docs fact-checking, CI/CD |
 | **Layer 2 (Persistent Project Memory & Hybrid RAG)** | `~/agent-os/project-memory/<slug>/topics/` + `rag-server/` (`127.0.0.1:8765/mcp`) + `graphify-out/` | Unlimited (indexed outside prompt) | Queried via MCP / CLI | Cross-session institutional memory, isolated project specs, deterministic AST graphs |
 
@@ -55,7 +55,8 @@ When a repository contains older local `AGENTS.md` or `.codex/config.toml` instr
 
 ## 5. Security & Privacy Architecture
 
-1. **Pre-Ingestion Secret Scrubber (`rag-server/scrubber.py`):** Hard-blocks `.env`, `.pem`, `.key`, private keys, OpenAI/Anthropic/GitHub/AWS/Google/Slack/Telegram tokens, JWTs, DB URLs with passwords, and high-entropy assignments BEFORE chunking or Qdrant upsert.
-2. **Strict Multi-Project Isolation:** Universal docs use `confidentiality: "universal"`. Every project's topics and repo specs use `confidentiality: "project_internal"` + exact `project_id`. Queries without `project_id` never see any `project_internal` chunk; queries with `project_id = "A"` can never retrieve `project_id = "B"`.
-3. **Zero Repo Pollution by Default:** `scripts/install-local-exclude.sh` / `.ps1` writes patterns to `.git/info/exclude` (machine-local only — never edits tracked `.gitignore` and never leaks agent files into client PRs).
-4. **Configurable `PreToolUse` Safety Guard (`hooks/safety_guard.py`):** Intercepts destructive Git/disk/SQL commands, production deploys, live DB migrations, and bulk client broadcasts with 4 boolean toggles at the top of the file.
+1. **Pre-Ingestion & Pre-Write Secret Scrubber (`rag-server/scrubber.py`):** Hard-blocks `.env`, `.pem`, `.key`, private keys, OpenAI/Anthropic/GitHub/AWS/Google/Slack/Telegram tokens, JWTs, DB URLs with passwords, and high-entropy assignments BEFORE writing `save_lesson` files to disk, chunking, or Qdrant upsert.
+2. **Localhost MCP CSRF & DNS-Rebinding Lock (`rag-server/server.py` + `rag-server/tools.py`):** Validates `Host` (`127.0.0.1` / `localhost` / `[::1]`), rejects non-localhost `Origin` headers (`403`), enforces `Content-Type: application/json` on `POST /mcp` (`415`), and validates all tool arguments against JSON Schema before dispatch.
+3. **Strict Multi-Project Isolation & Zero Zombie Chunks (`rag-server/engine.py` + `rag-server/manifest.py`):** Universal docs use `confidentiality: "universal"`. Every project's topics and repo specs use `confidentiality: "project_internal"` + exact `project_id`. Queries without `project_id` never see any `project_internal` chunk; queries with `project_id = "A"` can never retrieve `project_id = "B"`. Deleted files are pruned automatically on re-index.
+4. **Zero Repo Pollution by Default:** `scripts/install-local-exclude.sh` / `.ps1` writes patterns to `.git/info/exclude` (machine-local only — never edits tracked `.gitignore` and never leaks agent files into client PRs).
+5. **Configurable `PreToolUse` Safety Guard (`hooks/safety_guard.py`):** Intercepts destructive Git/disk/SQL commands (including `rm -rf`/`-fr`, `git clean -fd`/`-df`, both `Remove-Item` argument orders), production deploys, live DB migrations, and bulk client broadcasts with 4 boolean toggles at the top of the file.

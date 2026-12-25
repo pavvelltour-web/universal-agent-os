@@ -1,6 +1,6 @@
 [project]
 name = "universal-agent-rag"
-version = "1.1.0"
+version = "1.2.0"
 description = "Shared local Hybrid RAG MCP server (Qdrant + Multilingual ONNX Dense + BM25 + RRF + Cross-Encoder Reranker) with strict project isolation and secret scrubbing."
 requires-python = ">=3.11"
 dependencies = [
@@ -30,7 +30,7 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 ignore = ["E501"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["chunker", "corpus", "engine", "scrubber", "server"]
+known-first-party = ["chunker", "corpus", "engine", "manifest", "scrubber", "server", "tools"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

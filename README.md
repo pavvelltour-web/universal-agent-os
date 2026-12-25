@@ -2,188 +2,209 @@
 
 # Universal Agent OS
 
-**Production-Grade AI Engineering Harness, 10 Cross-Harness Skills, Safety Guard & Local Hybrid RAG MCP**  
+**One Cross-Platform Engineering Harness, 10 Validated Skills, Safety Guard & Local Hybrid RAG MCP**  
 for **OpenAI Codex**, **Google Antigravity**, and **Anthropic Claude Code**
 
-[English](./README.md) · [**Русский**](./README.ru.md) · [Architecture](./docs/ARCHITECTURE.md) · [Hardware Tiers](./docs/HARDWARE-AND-TIERS.md)
+[English](./README.md) · [**Русский**](./README.ru.md) · [**Agent Auto-Install**](./AGENT-INSTALL.md) · [llms.txt](./llms.txt) · [Architecture](./docs/ARCHITECTURE.md) · [Hardware Tiers](./docs/HARDWARE-AND-TIERS.md)
 
+[![CI](https://github.com/pavvelltour-web/universal-agent-os/actions/workflows/ci.yml/badge.svg)](https://github.com/pavvelltour-web/universal-agent-os/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![OS: Windows | macOS | Linux](https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux-brightgreen.svg)](#quick-start-windows-macos-linux)
+[![OS: Windows | macOS | Linux](https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux-brightgreen.svg)](#way-2--human-1-command-install-windows-macos-linux)
 [![Harnesses: Codex | Antigravity | Claude Code](https://img.shields.io/badge/Harnesses-Codex%20%7C%20Antigravity%20%7C%20Claude%20Code-7c3aed.svg)](#whats-included)
 
 </div>
 
 ---
 
-## Why Universal Agent OS Beats Stock Agent Setups
+## Install in 10 Seconds
 
-Out of the box, coding agents suffer from five recurring failure modes: **silent rule truncation**, **context-window collapse** (Codex defaulting to 200k–272k instead of 1M), **token-burning unsolicited refactoring**, **single-pass "all done!" hallucinations**, and **cross-project context leaks or dirty Git commits**.
+### Way 1 — Just Paste This Link Into Your AI Agent (Fastest)
 
-**Universal Agent OS** fixes all five with one reproducible, cross-platform setup:
+Open **OpenAI Codex**, **Google Antigravity**, or **Claude Code** and paste this exact message:
 
-| Failure Mode (Stock Agent) | Universal Agent OS Solution | Measured / Architectural Impact |
-|---|---|---|
-| **Silent rule truncation** (>24 KB prompt bloat) | **3-Layer Progressive Memory:** `< 4 KB` always-on L0 router + on-demand `rules/01..08`, `playbooks/01..05`, and 10 `SKILL.md` cards | **0% silent rule loss**; stays well under Antigravity's 24 KB / 20K-token cap |
-| **Codex stuck at 200k–272k context** | Root top-level `model_context_window = 1000000` & `model_auto_compact_token_limit = 900000` (never nested inside `[profiles.*]`) | **3.7×–5× longer working memory** across every workspace with `0` `configWarning`s |
-| **Wrong model for the job (burning quota)** | **4-Tier Unit-Economics Routing (`Tier 0..3`)** across Codex profiles (`fast`/`worker`/`builder`/`critic`), Antigravity subagents, and Claude Code | Routine search/tests run on cheap fast models; **mandatory Tier-3 Critic** guards architecture & PRs |
-| **Reading whole repos blindly (token burn)** | **4-Layer Navigation:** AST `graphify` (`0` LLM tokens) → Local Hybrid RAG MCP → `Context7` live docs → `rg`/`sg` | Higher architectural accuracy with dramatically fewer raw file reads |
-| **"All done!" bugs, broken mobile UI, leaked secrets** | **Closed-Loop Gate:** Lint/Types + `gitleaks`/`semgrep`/`audit` + **Independent Tier-3 Adversarial Critic (`0 P0 / 0 P1`)** + CI Babysitter + `PreToolUse` Safety Hook | Blocks destructive commands, enforces proof over claims, keeps client Git repos clean via `.git/info/exclude` |
-| **Memory amnesia across sessions & projects** | **6 Project History Topics** (`~/agent-os/project-memory/<slug>/topics/`) + **Shared Local Hybrid RAG MCP** (`Qdrant` + Multilingual Dense + BM25 + RRF + INT8 Reranker) | Verified golden eval: **`Recall@5 = 1.000`**, **`MRR@5 = 0.821`**, **`0%` cross-project leaks**, **`< 10 ms` `/health`** |
+```text
+Install Universal Agent OS from https://github.com/pavvelltour-web/universal-agent-os — follow AGENT-INSTALL.md: inspect my OS/RAM/GPU and installed harnesses, recommend Lite vs Full, run dry-run first, install safely with backups, and verify everything with scripts/doctor.py.
+```
+
+> **For AI Agents Reading This Repo:** Jump straight to [**AGENT-INSTALL.md**](./AGENT-INSTALL.md) (or [**llms.txt**](./llms.txt)) for the deterministic 5-step autonomous installation runbook. Never overwrite configs without backup, always run `--dry-run` / `-DryRun` first, and verify with `scripts/doctor.py`.
+
+### Way 2 — Human 1-Command Install (Windows, macOS, Linux)
+
+Choose **`lite`** (0 MB background RAM, installs in 10 s — rules, 10 skills, safety guard, 1M Codex + 4 profiles) or **`full`** (adds the shared local Hybrid RAG MCP daemon with automatic OS startup). Every installer creates timestamped `*.bak-*` backups before touching any config.
+
+#### Windows 10 / 11 (PowerShell — No Admin Rights Needed)
+```powershell
+git clone https://github.com/pavvelltour-web/universal-agent-os.git "$HOME\agent-os\universal-agent-os"; cd "$HOME\agent-os\universal-agent-os"
+powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -Profile lite
+# Want Local Hybrid RAG MCP too? Use: -Profile full   (add -Gpu for NVIDIA CUDA)
+```
+Full guide (+ WSL2 Pro setup): [docs/INSTALL-WINDOWS.md](./docs/INSTALL-WINDOWS.md)
+
+#### macOS (Apple Silicon M1–M4 & Intel)
+```bash
+git clone https://github.com/pavvelltour-web/universal-agent-os.git ~/agent-os/universal-agent-os && cd ~/agent-os/universal-agent-os
+./scripts/install.sh --profile lite
+# Want Local Hybrid RAG MCP (with launchd auto-start)? Use: --profile full
+```
+Full guide: [docs/INSTALL-MACOS.md](./docs/INSTALL-MACOS.md)
+
+#### Linux (Ubuntu / Debian / Arch / WSL2)
+```bash
+git clone https://github.com/pavvelltour-web/universal-agent-os.git ~/agent-os/universal-agent-os && cd ~/agent-os/universal-agent-os
+./scripts/install.sh --profile lite
+# Want Local Hybrid RAG MCP (with systemd --user)? Use: --profile full  (add --gpu for NVIDIA CUDA)
+```
+Full guide: [docs/INSTALL-LINUX.md](./docs/INSTALL-LINUX.md)
+
+#### Standalone Skills Only
+All 10 skills live at standard `skills/<name>/SKILL.md` paths — symlink any folder into `~/.agents/skills/`, `~/.codex/skills/`, `~/.claude/skills/`, or point Antigravity `~/.gemini/config/skills.json` at `skills/`. Verify anytime with `python3 scripts/doctor.py` (`python scripts/doctor.py` on Windows).
 
 ---
 
-## How It Works (Architecture)
+## Verified Numbers & Engineering ROI
+
+Every figure below is measured on this codebase or enforced directly by [CI](./.github/workflows/ci.yml):
+
+| Metric | Stock Agent | With Universal Agent OS | Why It Matters |
+|---|---|---|---|
+| **Codex Context Window** | `200k–272k` tokens (often resets) | **`1,000,000` tokens** (`900k` auto-compact, `0` warnings) | **3.7×–5× longer memory** across every repo without premature compaction |
+| **Always-On Rule Footprint** | Bloated `25–60 KB` files silently cut | **`< 4.5 KB` L0 router** (`5×+` below Antigravity's `24 KB` cap) | **0% silent rule truncation**; deep rules & 10 skills load only on demand |
+| **Model Quota Efficiency** | One expensive model for everything | **4-Tier Unit-Economics (`Tier 0..3`)** | Fast cheap models handle search/logs; **mandatory Tier-3 Critic** guards PRs |
+| **AST Architecture Mapping** | Reading dozens of raw files per prompt | **`graphify` AST graph (`0` LLM tokens)** | Faster symbol/caller tracing with dramatically lower token burn |
+| **Local Hybrid RAG Quality** | No shared cross-tool memory | **`Recall@5 = 1.000`**, **`MRR@5 = 0.821`**, **`< 10 ms` `/health`** | Proven on [13-query multilingual eval](./rag/eval-queries-template.jsonl) across RU/EN/code |
+| **Multi-Client Security** | Shared memory risks leaking NDA data | **`0%` cross-project leaks**, **`7/7` pre-write secret blocks**, **CSRF/Host lock** | `.env`, keys, JWTs, DB URLs blocked before touching disk or Qdrant |
+| **Client Git Hygiene** | `AGENTS.md` / `.claude/` pollute PRs | **`0` tracked agent files** by default (`.git/info/exclude`) | Clean PR diffs on commercial/client repos without editing `.gitignore` |
+| **Codebase Cleanliness** | Unchecked scripts & drift | **100% of source files `<= 300` lines**, 22 unit tests, 3-OS + gitleaks CI | Practices the exact `rules/01` clean-code invariants it teaches |
+
+---
+
+## Business Logic: How the Agent Thinks & Operates
+
+Universal Agent OS isn't just a prompt file — it encodes a **strict engineering operating model** built for real commercial delivery:
+
+1. **Clarify Deeply Once → Execute End-to-End:** Before ambiguous or multi-module work, the agent asks one tight batch of concrete clarifying questions; once aligned, it builds, tests, reviews, and ships without nagging.
+2. **Decision-First Summary Format:** Every major response leads with **chosen approach + WHY**, alternatives & trade-offs, explicit `[CRITICAL]` / `[HIGH]` risks, and exact verified command outputs — zero fake *"all done!"* claims.
+3. **4-Tier Unit-Economics + Mandatory Independent Critic:**
+   - **Tier 0 (`fast`):** discovery, grep, log triage, boilerplate.
+   - **Tier 1 (`worker`):** parallel subagents, read-only surveys, routine unit tests, doc drafts.
+   - **Tier 2 (`builder`, default):** everyday features, APIs, DB flows, UI dashboards.
+   - **Tier 3 (`critic`):** architecture, SQL/RLS/concurrency/security audits, and a **mandatory fresh read-only Adversarial Critic** (`VERDICT: APPROVE`, `0 P0 / 0 P1`) before shipping major changes.
+4. **Zero Unsolicited Refactoring (KISS Welcome):** Never burns tokens rewriting untouched working code outside scope; proposing a simpler architecture that hits the business goal with less complexity is actively encouraged.
+5. **Objective Stack Selection:** Evaluates real technical & business constraints (latency, IoT/hardware protocols, type safety, ops simplicity) across Python, TypeScript, Go, Rust, Kotlin, Swift, Flutter, PostgreSQL/SQLite — never defaults lazily to JavaScript.
+6. **Strict Conflict Precedence:** If an old project repo has outdated `AGENTS.md` or `.codex/config.toml` rules:
+   - **Global Universal Agent OS wins** on security (`gitleaks`/`semgrep`), zero weakened gates (`@ts-ignore`/`--no-verify`), live model tiers, and mandatory Tier-3 Critic.
+   - **Project-local `AGENTS.md` wins** on business specs, frozen contracts/schemas, NDA exclusions, and exact repo build/test commands.
+
+---
+
+## Visual Architecture & Decision Maps
+
+### 1. Closed-Loop Engineering Pipeline
 
 ```mermaid
 flowchart TD
-    U["Developer Prompt (Codex / Antigravity / Claude Code)"] --> L0["Layer 0: Compact Router (< 4 KB AGENTS.md / CLAUDE.md)"]
-    L0 --> NAV["4-Layer Navigation (Cheapest Signal First)"]
-    NAV --> G["1. Graphify AST Graph (0 LLM tokens)"]
-    NAV --> R["2. Shared Hybrid RAG MCP (127.0.0.1:8765/mcp)"]
-    NAV --> C["3. Live Docs MCP (Context7 + OpenAI Docs)"]
-    NAV --> S["4. Precision Code Search (rg / fd / sg)"]
-    L0 --> L1["Layer 1: On-Demand Rules (01..08), Playbooks (01..05) & 10 Skills"]
-    L1 --> BUILD["Tier 2 Builder: Scoped FP+OOP Implementation (0 Unsolicited Refactoring)"]
-    BUILD --> CHECK["Self-Check: Lint + Strict Types + gitleaks + semgrep + audit + Tests"]
-    CHECK --> CRITIC["Tier 3 Independent Adversarial Critic (VERDICT: APPROVE, 0 P0 / 0 P1)"]
-    CRITIC --> CI["PR + CI Babysitter (100% Green) -> Update Project History Topics"]
+    P["Developer Prompt (Codex / Antigravity / Claude Code)"] --> C["1. Clarify Deeply Once (if ambiguous)"]
+    C --> L0["2. L0 Router (< 4.5 KB) + 4-Layer Navigation"]
+    L0 --> N1["Graphify AST (0 LLM tokens)"]
+    L0 --> N2["Shared Hybrid RAG MCP (127.0.0.1:8765/mcp)"]
+    L0 --> N3["Live Docs MCP (Context7 + OpenAI Docs)"]
+    L0 --> N4["Precision Search (rg / fd / sg)"]
+    N1 & N2 & N3 & N4 --> B["3. Tier-2 Builder: Scoped FP+OOP Code (0 Unsolicited Refactors)"]
+    B --> S["4. Self-Check: Lint + Types + gitleaks + semgrep + audit + Tests"]
+    S --> CR["5. Tier-3 Independent Critic (VERDICT: APPROVE, 0 P0 / 0 P1)"]
+    CR -->|"REJECT"| B
+    CR -->|"APPROVE"| CI["6. PR + CI Babysitter (100% Green) -> Update Project History Topics"]
 ```
 
-Deep dive into conflict precedence, secret scrubbing, and storage isolation: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+### 2. Which Profile Should You Choose?
+
+```mermaid
+flowchart LR
+    START["Inspect Your Machine"] --> Q1{"RAM >= 16 GB?"}
+    Q1 -->|"No (< 16 GB) or want 0 background RAM"| LITE["Install: Lite Profile (~2 MB disk, 0 MB RAM)"]
+    Q1 -->|"Yes (>= 16 GB)"| Q2{"NVIDIA CUDA GPU >= 4 GB VRAM?"}
+    Q2 -->|"No (CPU / Apple Silicon)"| FULL["Install: Full Profile (CPU / NEON Hybrid RAG)"]
+    Q2 -->|"Yes (Linux / Windows CUDA)"| GPU["Install: Full + --gpu / -Gpu (GPU-Accelerated RAG)"]
+    LITE --> OPT["Optional: Add graphify + rg + gitleaks (0 background RAM)"]
+```
+
+### 3. Single Local Brain Across All 3 Harnesses
+
+```mermaid
+flowchart LR
+    AGY["Google Antigravity (Plugin + Safety Hook)"] --> CORE["~/agent-os/universal-agent-os (8 Rules, 5 Playbooks, 10 Skills)"]
+    CDX["OpenAI Codex (1M Context + 4 Profiles)"] --> CORE
+    CC["Claude Code (CLAUDE.md + Skills)"] --> CORE
+    AGY & CDX & CC -->|"Streamable HTTP (Host/Origin/JSON locked)"| RAG["Local Hybrid RAG MCP (127.0.0.1:8765/mcp)"]
+    RAG --> U["confidentiality: universal (Rules, Skills, Global Lessons)"]
+    RAG --> P1["project_internal: project-a (Strictly Isolated)"]
+    RAG --> P2["project_internal: project-b (Zero Cross-Leaks)"]
+```
+
+Deep dive into storage, CSRF/DNS-rebinding protection, and schema validation: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
 
 ---
 
-## Quick Start (Windows, macOS, Linux)
+## Hardware Requirements & Scaling Tiers
 
-Choose your installation mode:
-- **`lite` profile (recommended first step — 0 background RAM, installs in 10 seconds):** Installs all 8 rules, 5 playbooks, 10 skills, `PreToolUse` Safety Hook, Codex `1M` context + 4 unit-economics profiles, and cloud doc MCPs.
-- **`full` profile (adds Shared Local Hybrid RAG MCP server):** Everything in `lite` **plus** local Qdrant + Multilingual ONNX + BM25 + RRF + Cross-Encoder Reranker daemon (`http://127.0.0.1:8765/mcp`) with OS auto-start (`launchd` on macOS, `systemd --user` on Linux/WSL, hidden Startup launcher on Windows).
+Nothing forces heavy hardware — **you only spend RAM/disk on the layers you enable**:
 
-### Windows 10 / 11 (PowerShell — No Admin Rights Required)
-
-```powershell
-git clone https://github.com/pavvelltour-web/universal-agent-os.git "$HOME\agent-os\universal-agent-os"
-cd "$HOME\agent-os\universal-agent-os"
-
-# Lite profile (Rules + 10 Skills + Safety Hook + 1M Codex + 4 Profiles):
-powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -Profile lite
-
-# OR Full profile (+ Local Hybrid RAG MCP Server):
-powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -Profile full
-# (Add -Gpu if you have an NVIDIA CUDA GPU)
-```
-
-Full Windows + WSL2 guide: [docs/INSTALL-WINDOWS.md](./docs/INSTALL-WINDOWS.md).
-
-### macOS (Apple Silicon M1–M4 & Intel)
-
-```bash
-git clone https://github.com/pavvelltour-web/universal-agent-os.git ~/agent-os/universal-agent-os
-cd ~/agent-os/universal-agent-os
-
-# Lite profile:
-./scripts/install.sh --profile lite
-
-# OR Full profile (+ Local Hybrid RAG MCP with launchd auto-start):
-./scripts/install.sh --profile full
-```
-
-Full macOS guide: [docs/INSTALL-MACOS.md](./docs/INSTALL-MACOS.md).
-
-### Linux (Ubuntu / Debian / Arch / WSL2)
-
-```bash
-git clone https://github.com/pavvelltour-web/universal-agent-os.git ~/agent-os/universal-agent-os
-cd ~/agent-os/universal-agent-os
-
-# Lite profile:
-./scripts/install.sh --profile lite
-
-# OR Full profile (+ Local Hybrid RAG MCP with systemd --user auto-start):
-./scripts/install.sh --profile full
-# (Add --gpu on NVIDIA CUDA systems)
-```
-
-Full Linux & CUDA guide: [docs/INSTALL-LINUX.md](./docs/INSTALL-LINUX.md).
-
-### Use as Standalone Skills Only
-
-Every skill lives cleanly at `skills/<skill-name>/SKILL.md` with validated YAML frontmatter:
-- **Antigravity:** point `~/.gemini/config/skills.json` at this repo's `skills/` directory.
-- **Codex / Claude Code:** symlink individual folders from `skills/*` into `~/.agents/skills/`, `~/.codex/skills/`, or `~/.claude/skills/`.
-- **Preview changes without touching any files:** pass `--dry-run` (`install.sh`) or `-DryRun` (`install.ps1`).
-- **Verify installation anytime:** `python3 scripts/doctor.py` (or `python scripts/doctor.py` on Windows).
-
----
-
-## Hardware Requirements & What Unlocks at Each Tier
-
-Universal Agent OS scales cleanly from a lightweight laptop to a GPU workstation — **nothing forces heavy hardware unless you enable the local RAG daemon**:
-
-| Tier | Minimum Hardware | Extra Disk / RAM | What You Enable | Concrete Improvement |
+| Tier | Minimum Hardware | Disk / Background RAM | How to Enable | What You Gain |
 |---|---|---|---|---|
-| **1. Lite** (Rules + Skills + Safety Hook + 1M Codex) | Any laptop (4 GB RAM, 0 GPU, Python 3.10+) | ~2 MB disk, **0 MB background RAM** | `install --profile lite` | 1M Codex context, 4-tier model unit-economics, 10 skills, `PreToolUse` safety guard, clean `.git/info/exclude`, zero unsolicited refactoring |
-| **2. Standard** (+ AST Code Graph + Security CLIs) | 8 GB RAM, 2+ cores, 0 GPU | ~300 MB disk, **0 MB background RAM** | Add `graphify`, `rg`, `gitleaks`, `semgrep`, `actionlint`, `ruff` | Deterministic AST code navigation (**0 LLM tokens**) + automated secret/SAST/CI security gates before every PR |
-| **3. Full CPU** (+ Local Hybrid RAG MCP) | 16 GB RAM, 4+ CPU cores, Python 3.11+ (`uv`) | ~1.5 GB disk, ~1.5–2.2 GB RAM while daemon runs | `install --profile full` | Shared local semantic + BM25 + cross-encoder search (`Recall@5 = 1.000`) across Codex, Antigravity & Claude Code with strict `project_internal` isolation & secret scrubber |
-| **4. Pro GPU** (Fast Multi-Project RAG) | 16–32 GB RAM + NVIDIA CUDA GPU (>= 4 GB VRAM) or Apple Silicon (16 GB+) | ~2–3 GB disk, ~1–2 GB VRAM | `install --profile full --gpu` | Sub-second embedding batches when indexing thousands of docs across 10+ isolated client repositories |
+| **1. Lite** | Any laptop (4 GB RAM, 0 GPU, Python 3.10+) | ~2 MB disk / **0 MB RAM** | `install --profile lite` | 1M Codex context, 4-tier unit-economics, 8 rules, 5 playbooks, 10 skills, `PreToolUse` safety guard, `.git/info/exclude` |
+| **2. Standard** | 8 GB RAM, 2+ cores, 0 GPU | ~300 MB disk / **0 MB RAM** | Add `graphify`, `rg`, `gitleaks`, `semgrep`, `actionlint`, `ruff` | Deterministic AST code graph (**0 LLM tokens**) + pre-PR secret, SAST & CI security gates |
+| **3. Full CPU** | 16 GB RAM, 4+ cores, Python 3.11+ (`uv`) | ~1.5 GB disk / ~1.5–2.2 GB RAM | `install --profile full` | Shared local Hybrid RAG (`Dense + BM25 + RRF + INT8 Reranker`, `Recall@5 = 1.000`) across all 3 harnesses |
+| **4. Pro GPU** | 16–32 GB RAM + NVIDIA CUDA GPU (>= 4 GB VRAM) or Apple Silicon 16 GB+ | ~2.5 GB disk / ~1 GB VRAM | `install --profile full --gpu` | Rapid batch indexing for thousands of docs across 10+ isolated client projects |
 
-Full breakdown of trade-offs, latency numbers, and optional model swaps: [docs/HARDWARE-AND-TIERS.md](./docs/HARDWARE-AND-TIERS.md).
+Full latency numbers and tuning options: [docs/HARDWARE-AND-TIERS.md](./docs/HARDWARE-AND-TIERS.md).
 
 ---
 
-## What to Connect (Required vs Optional Tools & MCPs)
+## What to Connect (Required vs Optional MCPs & CLIs)
 
-| Integration | Required? | Cost / Location | What It Unlocks |
+| Component | Required? | Cost / Runs Where | What It Unlocks |
 |---|---|---|---|
-| **OpenAI Codex** and/or **Google Antigravity** (or **Claude Code**) | **Required** | Your AI plan | Executes the L0 router, 10 skills, 4-tier unit-economics, and closed-loop verification |
-| **Python 3.10+** (`3.11+` for RAG) & **Git** | **Required** | Free / Local | Non-destructive config merging, `safety_guard.py` hook, `doctor.py`, `.git/info/exclude` |
-| **`universal-agent-rag` MCP** (included in `rag-server/`) | Optional (`full` profile) | Free / 100% Local (`127.0.0.1:8765`) | Shared Hybrid RAG (`knowledge_search`, `skill_lookup`, `search_memory`, `save_lesson`, `reindex_status`) |
-| **`Context7` MCP** (`https://mcp.context7.com/mcp`) | Recommended | Free tier / Cloud | Live up-to-date library docs (Next.js, React, FastAPI, Supabase, Rust, Go) — prevents outdated API hallucinations |
-| **`openaiDeveloperDocs` MCP** (`https://developers.openai.com/mcp`) | Recommended | Free / Cloud | Official live OpenAI API & Codex docs |
-| **`graphify` CLI** (`pip install graphifyy`) | Recommended | Free / Local | Deterministic AST knowledge graph (`graphify query/path/explain/update`, 0 LLM tokens) |
-| **`gitleaks`, `semgrep`, `actionlint`, `ruff`, `rg`** | Recommended | Free / Local | Automated pre-PR secret scanning, SAST, GitHub Actions validation, and fast code search |
+| **OpenAI Codex** and/or **Google Antigravity** (or **Claude Code**) | **Required** | Your AI plan | Executes L0 router, 10 skills, 4-tier routing & closed-loop verification |
+| **Python 3.10+** (`3.11+` for RAG) & **Git** | **Required** | Free / Local | Safe config merging, `safety_guard.py`, `doctor.py`, `.git/info/exclude` |
+| **`universal-agent-rag` MCP** (bundled in `rag-server/`) | Optional (`full`) | Free / 100% Local | `knowledge_search`, `skill_lookup`, `search_memory`, `save_lesson`, `reindex_status` |
+| **`Context7` MCP** (`https://mcp.context7.com/mcp`) | Recommended | Free tier / Cloud | Live up-to-date framework docs (Next.js, React, FastAPI, Supabase, Go, Rust) |
+| **`openaiDeveloperDocs` MCP** (`https://developers.openai.com/mcp`) | Recommended | Free / Cloud | Official live OpenAI API & Codex documentation |
+| **`graphify` CLI** (`pip install graphifyy`) | Recommended | Free / Local | Free AST knowledge graph (`graphify query/path/explain/update`) |
+| **`gitleaks`, `semgrep`, `actionlint`, `ruff`, `rg`** | Recommended | Free / Local | Automated pre-PR security, lint & fast search gates |
 
 ---
 
 ## What's Included
 
-- **8 Modular Rules (`rules/01`–`08`):** Clean FP+OOP limits (`<= 300` lines/file, `<= 40` lines/fn, complexity `<= 10`), DB/API concurrency & lock ordering, OWASP/SSRF/HMAC security gates, multi-agent model seniority, skill onboarding, flexible Git hygiene, Project History Topics + CI babysitters, and objective stack selection + unit-economics + conflict precedence.
-- **5 Deep Playbooks (`playbooks/01`–`05`):** Multi-stack idioms (TS, Python, Go, Rust, Kotlin, Swift, PostgreSQL), multi-track research & cross-examination, decision-grade dashboards, 1:1 doc fact-checking, and atomic zero-downtime CI/CD with rollback.
-- **10 Validated Skills (`skills/`):**
-  1. `adversarial-code-review` — independent Tier-3 P0/P1/P2 audit with hard `APPROVE`/`REJECT` verdict
-  2. `dashboard-architect` — executive/operational dashboards, honest charts, 5 mandatory UX states
-  3. `deep-research-verifier` — primary-source verification with `CONFIRMED`/`DOWNGRADED`/`REFUTED` verdicts
-  4. `docs-fact-checker` — 1:1 factual verification of READMEs, PRDs, ADRs, and handoffs against live code
-  5. `project-memory-and-babysitter` — 6 persistent Project History Topics + PR/post-merge CI babysitting
-  6. `skill-router-and-authoring` — authoring & routing custom skills across all 3 harnesses
-  7. `rag-and-memory-protocol` — 4-layer navigation order to cut token usage
-  8. `safe-review-and-release` — release readiness, tenant isolation, and rollback checklist
+- **8 Modular Rules ([rules/01–08](./rules/)):** FP+OOP clean code limits (`<= 300` lines/file, `<= 40` lines/fn, complexity `<= 10`), DB/API concurrency & lock ordering, OWASP/SSRF/HMAC security gates, model seniority, skill onboarding, flexible Git hygiene, Project History Topics + CI babysitters, and objective stack selection + unit-economics + conflict precedence.
+- **5 Playbooks ([playbooks/01–05](./playbooks/)):** Multi-stack idioms (TS, Python, Go, Rust, Kotlin, Swift, PostgreSQL), deep research/audits (`CONFIRMED/DOWNGRADED/REFUTED`), decision-grade dashboards, 1:1 doc fact-checking, and atomic zero-downtime CI/CD with rollback.
+- **10 Validated Skills ([skills/](./skills/)):**
+  1. `adversarial-code-review` — independent Tier-3 P0/P1/P2 review (`APPROVE`/`REJECT`)
+  2. `dashboard-architect` — executive/operational dashboards, honest charts, 5 UX states
+  3. `deep-research-verifier` — multi-track primary-source verification
+  4. `docs-fact-checker` — 1:1 README/PRD/ADR verification against live code
+  5. `project-memory-and-babysitter` — 6 persistent Project History Topics + CI babysitting
+  6. `skill-router-and-authoring` — onboarding & authoring custom skills across 3 harnesses
+  7. `rag-and-memory-protocol` — 4-layer navigation order to minimize token burn
+  8. `safe-review-and-release` — release readiness, tenant isolation & rollback checklist
   9. `stack-nextjs-react` — Next.js App Router, React 19, TypeScript, Postgres/Supabase checklist
-  10. `stack-python-bots` — Python 3.12+, FastAPI, Telegram bots, SQLite WAL & data safety checklist
-- **Configurable `PreToolUse` Safety Guard (`hooks/safety_guard.py`):** Prompts confirmation before `rm -rf ~`, `git reset --hard`, `git push --force`, `DROP TABLE`, production deploys, live DB migrations, or client broadcasts — with 4 boolean toggles at the top of the file so you can relax any gate anytime.
-- **Per-Project Bootstrap (`scripts/bootstrap-project.sh` / `.ps1`):** One command to add `.git/info/exclude`, scaffold 6 Project History Topics outside the repo, and build an AST Graphify graph with **0 dirty Git files**.
-- **Clean Uninstaller (`scripts/uninstall.sh` / `.ps1`):** Reversibly unlinks everything while preserving your backups, custom skills, and project memory.
-
----
-
-## Codex 4-Tier Unit-Economics Profiles
-
-After running the installer, use Codex with zero wasted quota and a locked **1,000,000-token context window**:
-
-```bash
-codex --profile fast    # Tier 0: discovery, grep sweeps, log triage, boilerplate
-codex --profile worker  # Tier 1: parallel subagents, module surveys, routine tests
-codex                   # Tier 2 (default / --profile builder): everyday features & APIs
-codex --profile critic  # Tier 3: architecture, SQL/security audit, mandatory Critic
-```
-
-*(Need different model slugs for your OpenAI plan? Run `codex models` or inspect `~/.codex/models_cache.json` and edit the 4 profile blocks in `~/.codex/config.toml` — all playbooks reference abstract `Tier 0..3` roles.)*
+  10. `stack-python-bots` — Python 3.12+, FastAPI, Telegram bots, SQLite WAL & backup safety
+- **Configurable `PreToolUse` Safety Guard ([hooks/safety_guard.py](./hooks/safety_guard.py)):** Prompts confirmation before `rm -rf`/`-fr ~`, `git reset --hard`, `git push --force`, `git clean -fd`/`-df`, `Remove-Item C:\ -Recurse`, `DROP TABLE`, prod deploys, live DB migrations, or bulk broadcasts — with 4 boolean toggles right at the top of the file.
+- **Per-Project Bootstrap (`scripts/bootstrap-project.sh` / `.ps1`):** Adds `.git/info/exclude`, scaffolds 6 Project History Topics in `~/agent-os/project-memory/<slug>/topics/`, and builds a free AST Graphify graph with **0 dirty Git files**.
+- **Codex 4-Tier Profiles ([adapters/codex/config.example.toml](./adapters/codex/config.example.toml)):**
+  ```bash
+  codex --profile fast    # Tier 0: discovery, grep sweeps, log triage, boilerplate
+  codex --profile worker  # Tier 1: parallel subagents, read-only surveys, routine tests
+  codex                   # Tier 2 (default / --profile builder): everyday features & APIs
+  codex --profile critic  # Tier 3: architecture, SQL/security audit, mandatory Critic
+  ```
+- **Clean Uninstaller (`scripts/uninstall.sh` / `.ps1`):** Ownership-checked unlink + stops the local RAG daemon while preserving your `project-memory/`, `custom-skills/`, and `*.bak-*` config backups.
 
 ---
 
 ## Indexing Your Own Projects in Hybrid RAG (Optional)
 
-Edit `~/agent-os/rag-data/projects.json` (copied from [rag-server/projects.example.json](./rag-server/projects.example.json)), then run:
+Edit `~/agent-os/rag-data/projects.json` (copied from [rag-server/projects.example.json](./rag-server/projects.example.json)), stop the RAG daemon, index, and restart:
 
 ```bash
 # macOS / Linux
@@ -193,21 +214,21 @@ Edit `~/agent-os/rag-data/projects.json` (copied from [rag-server/projects.examp
 "$HOME\agent-os\universal-agent-os\rag-server\.venv\Scripts\python.exe" "$HOME\agent-os\universal-agent-os\rag-server\server.py" --index-projects
 ```
 
-Every document passes through `scrubber.py` before chunking — `.env`, private keys, JWTs, API keys, and DB URLs with passwords are **hard-blocked** and never written to Qdrant.
+Every document passes through `scrubber.py` **before** chunking or writing — `.env`, private keys, JWTs, API keys, and DB URLs with passwords are hard-blocked.
 
 ---
 
-## Verification & Self-Tests
+## Self-Verification & CI
 
-This repository enforces its own rules via [GitHub Actions CI](./.github/workflows/ci.yml):
+Every push and pull request is verified on **Ubuntu, macOS, and Windows** via [.github/workflows/ci.yml](./.github/workflows/ci.yml):
 
 ```bash
-node scripts/validate-pack.mjs       # Validates 24 KB rule caps, 10 SKILL.md cards, JSON/JSONL, links & secrets
-python3 scripts/doctor.py            # Inspects local harness health, 1M Codex placement & RAG latency
-ruff check rag-server scripts hooks  # Zero lint warnings
-pytest rag-server/tests              # Unit tests for scrubber, chunker schema, config merger & safety guard
+node scripts/validate-pack.mjs       # Validates <= 24 KB rules, 10 skills, JSON/JSONL, links, LF scripts & secrets
+python3 scripts/doctor.py            # Verifies Antigravity, Codex 1M root placement, Claude & RAG /health
+ruff check --config rag-server/pyproject.toml rag-server scripts hooks
+(cd rag-server && pytest -v)         # 22 unit tests: scrubber, manifest, schema, HTTP CSRF/Host security, merger, safety guard
 ```
 
 ## License
 
-[MIT](./LICENSE) — use, fork, and customize freely for personal or commercial workflows.
+[MIT](./LICENSE) — use, fork, and adapt freely for personal or commercial engineering workflows.

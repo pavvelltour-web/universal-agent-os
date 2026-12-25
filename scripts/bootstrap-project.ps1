@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   Non-destructive project bootstrap for Windows:
   1. Adds agent patterns to .git/info/exclude (0 tracked git diff)
@@ -29,12 +29,12 @@ $TopicsDir = Join-Path $AgentRoot "project-memory\$Slug\topics"
 New-Item -ItemType Directory -Path $TopicsDir -Force | Out-Null
 
 $Templates = @{
-  "00-INDEX.md" = "# $Slug — Project History Topics Index`n`n- [01-architecture-and-invariants.md](./01-architecture-and-invariants.md)`n- [02-decisions-log.md](./02-decisions-log.md)`n- [03-bugs-and-postmortems.md](./03-bugs-and-postmortems.md)`n- [04-verification-and-ci-log.md](./04-verification-and-ci-log.md)`n- [05-open-questions-and-handoffs.md](./05-open-questions-and-handoffs.md)`n"
-  "01-architecture-and-invariants.md" = "# $Slug — Architecture & Non-Negotiable Invariants`n`n- Repo path: ``$TargetAbs```n- Frozen contracts & boundaries: _(document here)_`n"
-  "02-decisions-log.md" = "# $Slug — Architecture & Product Decisions Log (ADRs)`n`n"
-  "03-bugs-and-postmortems.md" = "# $Slug — Bugs, Root Causes & Postmortems`n`n"
-  "04-verification-and-ci-log.md" = "# $Slug — Verification, Test & CI Proof Log`n`n"
-  "05-open-questions-and-handoffs.md" = "# $Slug — Open Questions & Session Handoffs`n`n"
+  "00-INDEX.md" = "# $Slug - Project History Topics Index`n`n- [01-architecture-and-invariants.md](./01-architecture-and-invariants.md)`n- [02-decisions-log.md](./02-decisions-log.md)`n- [03-bugs-and-postmortems.md](./03-bugs-and-postmortems.md)`n- [04-verification-and-ci-log.md](./04-verification-and-ci-log.md)`n- [05-open-questions-and-handoffs.md](./05-open-questions-and-handoffs.md)`n"
+  "01-architecture-and-invariants.md" = "# $Slug - Architecture & Non-Negotiable Invariants`n`n- Repo path: ``$TargetAbs```n- Frozen contracts & boundaries: _(document here)_`n"
+  "02-decisions-log.md" = "# $Slug - Architecture & Product Decisions Log (ADRs)`n`n"
+  "03-bugs-and-postmortems.md" = "# $Slug - Bugs, Root Causes & Postmortems`n`n"
+  "04-verification-and-ci-log.md" = "# $Slug - Verification, Test & CI Proof Log`n`n"
+  "05-open-questions-and-handoffs.md" = "# $Slug - Open Questions & Session Handoffs`n`n"
 }
 
 foreach ($kv in $Templates.GetEnumerator()) {

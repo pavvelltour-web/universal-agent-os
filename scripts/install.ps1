@@ -1,6 +1,6 @@
-﻿<#
+<#
 .SYNOPSIS
-  Universal Agent OS — Windows 10/11 Native Installer (PowerShell 5.1 & 7+).
+  Universal Agent OS - Windows 10/11 Native Installer (PowerShell 5.1 & 7+).
 .DESCRIPTION
   Installs Universal Agent OS rules, 10 skills, PreToolUse safety hook, 1M Codex
   config + 4-tier unit-economics profiles, and optional Local Hybrid RAG MCP server

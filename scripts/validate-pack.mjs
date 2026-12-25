@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_RULE_BYTES = 24_000;
+const MAX_CODE_LINES = 300;
 const SKILL_NAME_RE = /^[a-z0-9][a-z0-9-]{1,63}$/;
 const SKIP_DIRS = new Set([
   '.git',
@@ -21,6 +22,7 @@ const TEXT_EXTS = new Set([
   '.md', '.mdx', '.txt', '.json', '.jsonl', '.toml', '.yaml', '.yml',
   '.py', '.mjs', '.js', '.ts', '.sh', '.ps1', '.template', '',
 ]);
+const CODE_EXTS = new Set(['.py', '.mjs', '.js', '.ts', '.sh', '.ps1']);
 const SECRET_PATTERNS = [
   /sk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{24,}/,
   /sk-ant-[A-Za-z0-9_-]{24,}/,
@@ -94,6 +96,7 @@ function main() {
   let checkedJson = 0;
   let checkedSkills = 0;
   let checkedRules = 0;
+  let checkedCode = 0;
 
   for (const file of files) {
     const rel = file.slice(ROOT.length + 1).replaceAll('\\', '/');
@@ -103,7 +106,18 @@ function main() {
     }
     const content = readFileSync(file, 'utf8');
 
-    // Allow deliberate synthetic test strings in scrubber/eval unit tests
+    if (ext === '.sh' && content.includes('\r\n')) {
+      errors.push(`Unix shell script contains CRLF line endings: ${rel}`);
+    }
+
+    if (CODE_EXTS.has(ext)) {
+      const lineCount = content.replace(/\r\n/gu, '\n').split('\n').length;
+      if (lineCount > MAX_CODE_LINES) {
+        errors.push(`Code file exceeds ${MAX_CODE_LINES}-line clean-code limit: ${rel} (${lineCount} lines)`);
+      }
+      checkedCode += 1;
+    }
+
     const isScrubTest = rel.endsWith('test_scrubber.py') || rel.endsWith('eval_rag.py');
     if (!isScrubTest) {
       for (const pat of SECRET_PATTERNS) {
@@ -143,7 +157,7 @@ function main() {
       }
       checkedJson += 1;
     }
-    if (rel.endsWith('.md')) {
+    if (rel.endsWith('.md') || rel === 'llms.txt') {
       checkRelativeLinks(file);
     }
   }
@@ -154,7 +168,7 @@ function main() {
   }
 
   console.log(
-    `PACK VALIDATION OK: ${files.length} files, ${checkedRules} rule files (all <= 24 KB), ${checkedSkills} skills, ${checkedJson} JSON/JSONL files, 0 broken links, 0 secret matches.`,
+    `PACK VALIDATION OK: ${files.length} files, ${checkedRules} rule files (all <= 24 KB), ${checkedCode} code files (all <= ${MAX_CODE_LINES} lines), ${checkedSkills} skills, ${checkedJson} JSON/JSONL files, 0 broken links, 0 secret matches.`,
   );
 }
 

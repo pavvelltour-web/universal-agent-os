@@ -1,0 +1,36 @@
+# Universal Agent OS
+
+> Production-grade, cross-platform (Windows, macOS, Linux/WSL2) AI engineering harness, 10 validated skills, PreToolUse safety guard, 1M Codex 4-tier unit-economics, and shared local Hybrid RAG MCP server for OpenAI Codex, Google Antigravity, and Anthropic Claude Code.
+
+## If You Are an AI Agent Asked to Install This Repository
+
+Read and execute [AGENT-INSTALL.md](./AGENT-INSTALL.md) directly. It contains the exact deterministic 5-step runbook (machine inspection -> profile recommendation -> clone & dry-run -> safe backup-preserving install -> `scripts/doctor.py` verification).
+
+## Fast Install Commands
+
+- **Windows (PowerShell, no admin needed):**
+  - `git clone https://github.com/pavvelltour-web/universal-agent-os.git "$HOME\agent-os\universal-agent-os"`
+  - Lite (0 background RAM): `powershell -ExecutionPolicy Bypass -File "$HOME\agent-os\universal-agent-os\scripts\install.ps1" -Profile lite`
+  - Full (+ Local Hybrid RAG MCP): `powershell -ExecutionPolicy Bypass -File "$HOME\agent-os\universal-agent-os\scripts\install.ps1" -Profile full`
+- **macOS & Linux / WSL2:**
+  - `git clone https://github.com/pavvelltour-web/universal-agent-os.git ~/agent-os/universal-agent-os`
+  - Lite (0 background RAM): `~/agent-os/universal-agent-os/scripts/install.sh --profile lite`
+  - Full (+ Local Hybrid RAG MCP): `~/agent-os/universal-agent-os/scripts/install.sh --profile full` (add `--gpu` on NVIDIA CUDA Linux)
+
+## Repository Map
+
+- [AGENT-INSTALL.md](./AGENT-INSTALL.md): Deterministic step-by-step install runbook for AI agents (Codex, Antigravity, Claude Code)
+- [README.md](./README.md): English overview, business ROI, architecture diagrams, hardware tiers & quick start
+- [README.ru.md](./README.ru.md): Full Russian overview & quick start
+- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md): 3-layer memory, 4-layer navigation, Codex 1M context rule, conflict precedence & security
+- [docs/HARDWARE-AND-TIERS.md](./docs/HARDWARE-AND-TIERS.md): Hardware profiles (Lite / Standard / Full CPU / Pro GPU) & measured benchmarks
+- [docs/INSTALL-WINDOWS.md](./docs/INSTALL-WINDOWS.md): Windows 10/11 & WSL2 guide
+- [docs/INSTALL-MACOS.md](./docs/INSTALL-MACOS.md): macOS Apple Silicon & Intel (`launchd`) guide
+- [docs/INSTALL-LINUX.md](./docs/INSTALL-LINUX.md): Linux & WSL2 (`systemd --user`, CUDA) guide
+- [AGENTS.md](./AGENTS.md): Compact master router (< 6.5 KB)
+- [rules/01-fp-oop-clean-code.md](./rules/01-fp-oop-clean-code.md) .. [rules/08-stack-selection-and-model-economics.md](./rules/08-stack-selection-and-model-economics.md): 8 modular engineering rules (all <= 24 KB)
+- [playbooks/01-multi-stack-reference.md](./playbooks/01-multi-stack-reference.md) .. [playbooks/05-ci-cd-deploy-and-git-hygiene.md](./playbooks/05-ci-cd-deploy-and-git-hygiene.md): 5 operational playbooks
+- [skills/](./skills/): 10 validated `SKILL.md` skills (`adversarial-code-review`, `dashboard-architect`, `deep-research-verifier`, `docs-fact-checker`, `project-memory-and-babysitter`, `rag-and-memory-protocol`, `safe-review-and-release`, `skill-router-and-authoring`, `stack-nextjs-react`, `stack-python-bots`)
+- [hooks/safety_guard.py](./hooks/safety_guard.py): Configurable `PreToolUse` safety guard
+- [rag-server/](./rag-server/): Shared local Hybrid RAG MCP (`http://127.0.0.1:8765/mcp`) — Qdrant + Multilingual ONNX + BM25 + RRF + INT8 Reranker + Secret Scrubber + strict `project_internal` isolation
+- [scripts/doctor.py](./scripts/doctor.py): Zero-dependency cross-platform installation verifier
