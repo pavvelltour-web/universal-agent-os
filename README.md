@@ -18,12 +18,18 @@ for **OpenAI Codex**, **Google Antigravity**, and **Anthropic Claude Code**
 
 ## Install in 10 Seconds
 
-### Way 1 — Just Paste This Link Into Your AI Agent (Fastest)
+### Way 1 — Copy-Paste Prompt for Your AI Agent (Fastest)
 
-Open **OpenAI Codex**, **Google Antigravity**, or **Claude Code** and paste this exact message:
+Open **OpenAI Codex**, **Google Antigravity**, or **Claude Code** and paste either prompt below — the agent automatically inspects your OS/RAM/GPU, recommends `lite` vs `full`, creates backups, installs, and verifies with `doctor.py`.
 
+**English prompt (click Copy):**
 ```text
 Install Universal Agent OS from https://github.com/pavvelltour-web/universal-agent-os — follow AGENT-INSTALL.md: inspect my OS/RAM/GPU and installed harnesses, recommend Lite vs Full, run dry-run first, install safely with backups, and verify everything with scripts/doctor.py.
+```
+
+**Промпт на русском (просто скопируй и отправь агенту):**
+```text
+Установи мне Universal Agent OS из https://github.com/pavvelltour-web/universal-agent-os — действуй строго по AGENT-INSTALL.md: проверь мою ОС/RAM/GPU и установленные харнессы, порекомендуй Lite или Full, сначала сделай dry-run, аккуратно установи с бэкапами и проверь через scripts/doctor.py.
 ```
 
 > **For AI Agents Reading This Repo:** Jump straight to [**AGENT-INSTALL.md**](./AGENT-INSTALL.md) (or [**llms.txt**](./llms.txt)) for the deterministic 5-step autonomous installation runbook. Never overwrite configs without backup, always run `--dry-run` / `-DryRun` first, and verify with `scripts/doctor.py`.

@@ -18,13 +18,15 @@
 
 ## Установка за 10 секунд
 
-### Способ 1 — Просто киньте ссылку своему AI-агенту (самый быстрый)
+### Способ 1 — Готовый промпт для твоего AI-агента (самый быстрый)
 
-Откройте **OpenAI Codex**, **Google Antigravity** или **Claude Code** и отправьте это сообщение:
+Открой **OpenAI Codex**, **Google Antigravity** или **Claude Code** и просто скопируй этот промпт — агент сам проверит ОС/RAM/GPU, предложит `lite` или `full`, сделает бэкап конфигов, установит всё и прогонит `scripts/doctor.py`:
 
 ```text
 Установи мне Universal Agent OS из https://github.com/pavvelltour-web/universal-agent-os — действуй строго по AGENT-INSTALL.md: проверь мою ОС/RAM/GPU и установленные харнессы, порекомендуй Lite или Full, сначала сделай dry-run, аккуратно установи с бэкапами и проверь через scripts/doctor.py.
 ```
+
+*(Короткий вариант — просто скинь ссылку: `Установи по AGENT-INSTALL.md: https://github.com/pavvelltour-web/universal-agent-os`)*
 
 > **Для AI-агентов:** откройте [**AGENT-INSTALL.md**](./AGENT-INSTALL.md) (или [**llms.txt**](./llms.txt)) — там детерминированный 5-шаговый ранбук автономной установки без угадывания: проверка железа → выбор профиля → dry-run → безопасная установка с `*.bak-*` бэкапами → верификация через `scripts/doctor.py`.
 
