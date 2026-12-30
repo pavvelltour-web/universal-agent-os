@@ -16,7 +16,7 @@ for **OpenAI Codex**, **Google Antigravity**, and **Anthropic Claude Code**
 
 ---
 
-## Install in 10 Seconds
+## Installation
 
 ### Way 1 — Copy-Paste Prompt for Your AI Agent (Fastest)
 
@@ -36,7 +36,7 @@ Install Universal Agent OS from https://github.com/pavvelltour-web/universal-age
 
 ### Way 2 — Human 1-Command Install (Windows, macOS, Linux)
 
-Choose **`lite`** (0 MB background RAM, installs in 10 s — rules, 10 skills, safety guard, 1M Codex + 4 profiles) or **`full`** (adds the shared local Hybrid RAG MCP daemon with automatic OS startup). Every installer creates timestamped `*.bak-*` backups before touching any config.
+Choose **`lite`** (0 MB background RAM, includes rules, 10 skills, safety guard, 4 Codex profiles + 5 roles) or **`full`** (adds the shared local Hybrid RAG MCP daemon with automatic OS startup). Every installer creates timestamped `*.bak-*` backups before touching any config.
 
 #### Windows 10 / 11 (PowerShell — No Admin Rights Needed)
 ```powershell
@@ -66,21 +66,23 @@ Full guide: [docs/INSTALL-LINUX.md](./docs/INSTALL-LINUX.md)
 All 10 skills live at standard `skills/<name>/SKILL.md` paths — symlink any folder into `~/.agents/skills/`, `~/.codex/skills/`, `~/.claude/skills/`, or point Antigravity `~/.gemini/config/skills.json` at `skills/`. Verify anytime with `python3 scripts/doctor.py` (`python scripts/doctor.py` on Windows).
 
 ---
+## How the settings guide engineering work
 
-## Verified Numbers & Engineering ROI
+Consider two customers booking the same appointment simultaneously. The agent should ask who gets the slot, test concurrent submissions and have a second agent review important changes.
 
-Every figure below is measured on this codebase or enforced directly by [CI](./.github/workflows/ci.yml):
+| Stage | What the configuration asks for |
+|---|---|
+| Technology selection | Compare viable options against workload, maintenance, existing contracts and cost. |
+| Code | Reuse existing logic, format changes, check duplication and test boundaries, retries and failures. |
+| Full local search | Combine multilingual embeddings with BM25 keyword matching, then rerank the results. |
+| Codex context | Request 1,000,000 tokens with a 900,000 compaction threshold. Effective capacity depends on the model and client. |
+| Long tasks | Checkpoint decisions and unresolved items. Watch CI for the exact revision. |
 
-| Metric | Stock Agent | With Universal Agent OS | Why It Matters |
-|---|---|---|---|
-| **Codex Context Window** | `200k–272k` tokens (often resets) | **`1,000,000` tokens** (`900k` auto-compact, `0` warnings) | **3.7×–5× longer memory** across every repo without premature compaction |
-| **Always-On Rule Footprint** | Bloated `25–60 KB` files silently cut | **`< 4.5 KB` L0 router** (`5×+` below Antigravity's `24 KB` cap) | **0% silent rule truncation**; deep rules & 10 skills load only on demand |
-| **Model Quota Efficiency** | One expensive model for everything | **4-Tier Unit-Economics (`Tier 0..3`)** | Fast cheap models handle search/logs; **mandatory Tier-3 Critic** guards PRs |
-| **AST Architecture Mapping** | Reading dozens of raw files per prompt | **`graphify` AST graph (`0` LLM tokens)** | Faster symbol/caller tracing with dramatically lower token burn |
-| **Local Hybrid RAG Quality** | No shared cross-tool memory | **`Recall@5 = 1.000`**, **`MRR@5 = 0.821`**, **`< 10 ms` `/health`** | Proven on [13-query multilingual eval](./rag/eval-queries-template.jsonl) across RU/EN/code |
-| **Multi-Client Security** | Shared memory risks leaking NDA data | **`0%` cross-project leaks**, **`7/7` pre-write secret blocks**, **CSRF/Host lock** | `.env`, keys, JWTs, DB URLs blocked before touching disk or Qdrant |
-| **Client Git Hygiene** | `AGENTS.md` / `.claude/` pollute PRs | **`0` tracked agent files** by default (`.git/info/exclude`) | Clean PR diffs on commercial/client repos without editing `.gitignore` |
-| **Codebase Cleanliness** | Unchecked scripts & drift | **100% of source files `<= 300` lines**, 22 unit tests, 3-OS + gitleaks CI | Practices the exact `rules/01` clean-code invariants it teaches |
+### Five Codex roles
+
+Lite and Full write five named roles under `~/.codex/agents/`. Lookup and monitoring share the `fast` profile. Investigation uses `worker`, implementation uses `builder`, and independent review uses `critic`. The coordinator chooses roles when delegation is available. Monitoring starts on demand.
+
+Use Python 3.11+ for Full. Lite roles also work with Python 3.10 plus `tomli`. Rerun setup to apply your model and reasoning overrides from the four profiles. Hand-edited roles stay in place with a `conflict` message. Verify with `python scripts/doctor.py`. [Configuration and troubleshooting](./adapters/codex/SETUP-CODEX.md).
 
 ---
 
@@ -110,7 +112,7 @@ Universal Agent OS isn't just a prompt file — it encodes a **strict engineerin
 ```mermaid
 flowchart TD
     P["Developer Prompt (Codex / Antigravity / Claude Code)"] --> C["1. Clarify Deeply Once (if ambiguous)"]
-    C --> L0["2. L0 Router (< 4.5 KB) + 4-Layer Navigation"]
+    C --> L0["2. L0 Router + 4-Layer Navigation"]
     L0 --> N1["Graphify AST (0 LLM tokens)"]
     L0 --> N2["Shared Hybrid RAG MCP (127.0.0.1:8765/mcp)"]
     L0 --> N3["Live Docs MCP (Context7 + OpenAI Docs)"]
@@ -139,7 +141,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     AGY["Google Antigravity (Plugin + Safety Hook)"] --> CORE["~/agent-os/universal-agent-os (8 Rules, 5 Playbooks, 10 Skills)"]
-    CDX["OpenAI Codex (1M Context + 4 Profiles)"] --> CORE
+    CDX["OpenAI Codex (4 Profiles and 5 Roles)"] --> CORE
     CC["Claude Code (CLAUDE.md + Skills)"] --> CORE
     AGY & CDX & CC -->|"Streamable HTTP (Host/Origin/JSON locked)"| RAG["Local Hybrid RAG MCP (127.0.0.1:8765/mcp)"]
     RAG --> U["confidentiality: universal (Rules, Skills, Global Lessons)"]
@@ -157,9 +159,9 @@ Nothing forces heavy hardware — **you only spend RAM/disk on the layers you en
 
 | Tier | Minimum Hardware | Disk / Background RAM | How to Enable | What You Gain |
 |---|---|---|---|---|
-| **1. Lite** | Any laptop (4 GB RAM, 0 GPU, Python 3.10+) | ~2 MB disk / **0 MB RAM** | `install --profile lite` | 1M Codex context, 4-tier unit-economics, 8 rules, 5 playbooks, 10 skills, `PreToolUse` safety guard, `.git/info/exclude` |
+| **1. Lite** | Any laptop (4 GB RAM, 0 GPU, Python 3.10+) | ~2 MB disk / **0 MB RAM** | `install --profile lite` | Codex context settings, 4-tier unit-economics, 8 rules, 5 playbooks, 10 skills, `PreToolUse` safety guard, `.git/info/exclude` |
 | **2. Standard** | 8 GB RAM, 2+ cores, 0 GPU | ~300 MB disk / **0 MB RAM** | Add `graphify`, `rg`, `gitleaks`, `semgrep`, `actionlint`, `ruff` | Deterministic AST code graph (**0 LLM tokens**) + pre-PR secret, SAST & CI security gates |
-| **3. Full CPU** | 16 GB RAM, 4+ cores, Python 3.11+ (`uv`) | ~1.5 GB disk / ~1.5–2.2 GB RAM | `install --profile full` | Shared local Hybrid RAG (`Dense + BM25 + RRF + INT8 Reranker`, `Recall@5 = 1.000`) across all 3 harnesses |
+| **3. Full CPU** | 16 GB RAM, 4+ cores, Python 3.11+ (`uv`) | ~1.5 GB disk / ~1.5–2.2 GB RAM | `install --profile full` | Shared local Hybrid RAG (`Dense + BM25 + RRF + INT8 Reranker`, `BM25 + embeddings`) across all 3 harnesses |
 | **4. Pro GPU** | 16–32 GB RAM + NVIDIA CUDA GPU (>= 4 GB VRAM) or Apple Silicon 16 GB+ | ~2.5 GB disk / ~1 GB VRAM | `install --profile full --gpu` | Rapid batch indexing for thousands of docs across 10+ isolated client projects |
 
 Full latency numbers and tuning options: [docs/HARDWARE-AND-TIERS.md](./docs/HARDWARE-AND-TIERS.md).
@@ -232,7 +234,7 @@ Every push and pull request is verified on **Ubuntu, macOS, and Windows** via [.
 node scripts/validate-pack.mjs       # Validates <= 24 KB rules, 10 skills, JSON/JSONL, links, LF scripts & secrets
 python3 scripts/doctor.py            # Verifies Antigravity, Codex 1M root placement, Claude & RAG /health
 ruff check --config rag-server/pyproject.toml rag-server scripts hooks
-(cd rag-server && pytest -v)         # 22 unit tests: scrubber, manifest, schema, HTTP CSRF/Host security, merger, safety guard
+(cd rag-server && pytest -v)         # Unit and installation tests: scrubber, manifest, schema, HTTP CSRF/Host security, merger, safety guard
 ```
 
 ## License

@@ -54,6 +54,8 @@ Use this exact hardware decision rule:
 
 ## Step 3 — Clone (or Update) & Dry-Run
 
+Choose Python 3.11+ for Full and for built-in TOML support. Lite on Python 3.10 needs `tomli` for named Codex roles. If the target already contains a custom installation or a different repository, preserve it and agree a migration path with the user. Never clone over it. Check the origin and local changes before updating. Replace the profile placeholder below with the chosen value.
+
 - **macOS / Linux / WSL2:**
   ```bash
   TARGET="${AGENT_OS_ROOT:-$HOME/agent-os}/universal-agent-os"
@@ -94,6 +96,7 @@ Use `--targets antigravity,codex,claude` (Unix) or `-Targets antigravity,codex,c
 1. Run the zero-dependency healthcheck:
    - Unix: `python3 "$TARGET/scripts/doctor.py"`
    - Windows: `python "$target\scripts\doctor.py"`
+   - When Codex setup is enabled, check for `Codex roles: 5 unchanged`. Report skips and conflicts. Never replace edited roles without approval. Confirm available models for each profile. Configured token limits are requests, not runtime measurements.
 2. If Node.js is installed, also run `node "$TARGET/scripts/validate-pack.mjs"`.
 3. If `full` profile was installed, verify `http://127.0.0.1:8765/health` returns `"ok": true`.
 4. Report back concisely to the user with:
@@ -111,7 +114,7 @@ Use `--targets antigravity,codex,claude` (Unix) or `-Targets antigravity,codex,c
 | Symptom | Cause | Exact Fix |
 |---|---|---|
 | `doctor.py` warns `Codex Root Context Window` or Codex shows 200k | User had `model_context_window` nested inside `[profiles.*]` or passed `--no-codex-config` / `-NoCodexConfig` | Re-run installer without `--no-codex-config` / `-NoCodexConfig`; `merge_configs.py` moves `1000000` / `900000` to root |
-| Codex rejects model slug (`gpt-6.2-sol` / `gpt-6.3-astra`) | User's OpenAI plan exposes different model slugs | Inspect `~/.codex/models_cache.json` or run `codex models`, then update the root `model = "..."` key and the 4 `[profiles.*]` blocks in `~/.codex/config.toml` |
+| Codex rejects model slug (`gpt-6.2-sol` / `gpt-6.3-astra`) | User's OpenAI plan exposes different model slugs | Inspect `~/.codex/models_cache.json` or run `codex models`, then update the root `model = "..."` key and the 4 `[profiles.*]` blocks in `~/.codex/config.toml`, then rerun setup to sync managed roles |
 | WSL2 `systemd --user` not active | `systemd=true` not enabled in `/etc/wsl.conf` | Start manually (`rag-server/.venv/bin/python rag-server/server.py --serve`) or enable `[boot]\nsystemd=true` |
 | User wants to index their private repos in RAG | `projects.json` starts with example placeholders | Edit `~/agent-os/rag-data/projects.json`, stop RAG daemon, run `rag-server/.venv/bin/python rag-server/server.py --index-projects` (Unix) or `rag-server\.venv\Scripts\python.exe rag-server\server.py --index-projects` (Windows), then restart daemon |
 | User wants to relax prod deploy guard | `GUARD_PROD_DEPLOY = True` in `hooks/safety_guard.py` | Flip the single boolean toggle at the top of `safety_guard.py` to `False` |

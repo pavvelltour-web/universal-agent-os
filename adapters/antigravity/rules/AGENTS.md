@@ -28,3 +28,11 @@ Follow the canonical doctrine in `~/agent-os/universal-agent-os/` (load `rules/0
    - **Always ask confirmation** before production deploys, live DB migrations, client message broadcasts, or destructive Git/disk commands.
 6. **Hard Quality Invariants (`rules/01`–`03`):** Functional Core + thin Imperative/OOP Shell (`<= 300` lines/file, `<= 200` UI, `<= 40` lines/fn, complexity `<= 10`, `knip = 0`, `jscpd` clean), zero weakened gates (`eslint-disable`, `@ts-ignore`, `any`, empty `catch {}`, `--no-verify`, `[skip ci]`).
 7. **Conflict Precedence & Auto-Bootstrap (`rules/08` §4):** Global security, Tier-3 Critic review, and live model tiers NEVER get weakened by stale project docs (flag `[CONFLICT]`); project business specs, frozen contracts, and NDA exclusions always win. In any new/unconfigured repo, automatically set up `.git/info/exclude`, `~/agent-os/project-memory/<project>/topics/`, free AST `graphify`, and isolated RAG without dirtying tracked Git files.
+
+## Task routing
+Read matching local modules under ~/agent-os/universal-agent-os/ directly, even on a RAG miss. Verify retrieved snippets against current files. Load just the relevant sections.
+- New system or ambiguous scope → rules/08. Check repo constraints, clarify missing decisions together, compare viable stacks against workload, cost and support.
+- Code → rules/01 plus 02/03 as relevant. Find existing logic first. Format changed code, test boundaries and failures, check duplicates, dead code and all repo gates. Report gaps.
+- Tools → rules/05. Read matching skills and inspect enabled plugin schemas. Calls stay within user scope.
+- Delegation or review → rules/04 + 08. Separate owners, isolated writes, independent Tier 3 sign-off. No redundant agents for trivial tasks.
+- Long work or CI → rules/07. Checkpoint before compaction. Watch exact SHA through completion, report blocked checks. PR, push and merge steps require authorization.

@@ -6,6 +6,12 @@ Build the **right** system with the **objectively best stack for the constraints
 
 ## 1. Objective, First-Principles Stack Selection (No Default-Language Bias)
 
+Как выбрать стек для проекта. Уточни цель, нагрузку, допустимые задержки, бюджет, ограничения по памяти, инфраструктуре и поддержке. Не переспрашивай то, что уже есть в задании или репозитории.
+
+1. Inspect existing dependencies, interfaces and deployment constraints first. For an established codebase, prefer a compatible solution unless measured constraints warrant change.
+2. Before a major design, group unresolved questions that materially change the plan. Explain why they matter. Wait for blocking decisions while continuing independent work. State reversible assumptions for minor gaps.
+3. For a real stack decision compare at least two viable options against the same constraints, including ongoing costs and migration risk. Give a recommendation, tradeoff and the condition that would change it. Verify uncertain performance claims with a representative test. Treat examples below as candidates.
+
 Never default lazily to JavaScript/Node (or restrict artificially to any 1–2 languages). Evaluate the **actual technical and business constraints** first (latency, concurrency, hardware/IoT drivers, memory/CPU footprint, ecosystem libraries, type safety, team maintainability, deployment target) and briefly explain **why** the chosen stack wins over alternatives:
 
 - **High-concurrency I/O, IoT/hardware telemetry, edge/embedded, strict latency or memory budgets:** evaluate **Go**, **Rust**, **C++**, **Elixir/BEAM**, or **C#/.NET** alongside Node/Python based on exact hardware SDKs, protocol support (MQTT, Modbus, gRPC, WebSockets), and operational simplicity.
@@ -24,10 +30,10 @@ Route by **capability tier + elevated thinking effort**, never hardcoding stale 
 |---|---|---|---|---|---|
 | **Tier 0** | Fast Utility | `Gemini Helium (Low–Medium)` / `flash_lite` | `--profile fast` (`gpt-6-luna`, `medium`) | `haiku` | File discovery, grep/log triage, boilerplate from exact spec, CI babysitter checks. |
 | **Tier 1** | High-ROI Workhorse & Subagents | `Gemini Helium (Medium–High)` / `flash` | `--profile worker` (`gpt-6.1-terra`, `high`) | `sonnet` (medium) | Subagent workers, read-only module surveys, routine unit tests, doc drafts, parallel `/swarm` executors. |
-| **Tier 2** | Senior Builder (Default) | `Gemini Neon (High)` / `Orchestrator (Neon)` | `--profile builder` (`gpt-6.2-sol`, `high`) | `sonnet` (high) | Everyday multi-file features, backend/DB/API flows, mini-ERP dashboards, integration tests. |
+| **Tier 2** | Senior Builder (implementation) | `Gemini Neon (High)` / `Orchestrator (Neon)` | `--profile builder` (`gpt-6.2-sol`, `high`) | `sonnet` (high) | Everyday multi-file features, backend/DB/API flows, mini-ERP dashboards, integration tests. |
 | **Tier 3** | Staff Architect & Mandatory Critic | **`Gemini Neon (XHigh)`** / `Gemini Carbon (High)` / `pro` | `--profile critic` (`gpt-6.3-astra`, `xhigh` / `codex-auto-review`) | `opus` (high/max) | Hard architecture, SQL/RLS/concurrency/security audits, **mandatory independent Adversarial Critic on all major modules/PRs**, complex root-cause debugging. |
 
-> **Self-Updating Harness Rule:** When a new model ships, update only this table (`rules/08`) and `~/.codex/config.toml` profiles — all playbooks and skills reference `Tier 0..3` abstractly so the entire harness upgrades in one edit.
+> **Model changes:** Verify the live catalog. Keep this table, ~/.codex/config.toml profiles, ~/.codex/agents/uaos_*.toml and adapters/codex/AGENTS.md aligned on Windows and WSL. Match both model and reasoning effort. Watch follows fast. Preserve explicit main model choices. Check active routers and role discovery with codex debug prompt-input before claiming success.
 
 ---
 
@@ -40,7 +46,7 @@ Route by **capability tier + elevated thinking effort**, never hardcoding stale 
    - Use **`graphify`** (`query`/`path`/`explain`) + **Hybrid RAG (`universal-agent-rag`)** + **`rg`/`sg`** BEFORE broad raw file reads.
    - Activate **`dashboard-architect`** (or your custom UI workbench skill) specifically for mini-ERP systems, structured operational dashboards, and multi-module admin interfaces.
 4. **Clarify Deeply First, Then Execute Fast:**
-   - Before major or ambiguous tasks, ask a concise, exhaustive batch of clarifying questions upfront; once clear, execute end-to-end.
+   - Before major or ambiguous tasks, resolve material unknowns together per §1; once clear, execute end-to-end.
 5. **Decision-First Summary Format:**
    - Chosen solution & **WHY**, alternatives considered & impact, `[CRITICAL]` / `[HIGH]` risks explicitly highlighted, and real verification proof (build, tests, mobile + desktop checks — zero fake "all done").
 6. **Configurable Safety Gates (`safety_guard.py`):**

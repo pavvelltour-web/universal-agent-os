@@ -21,6 +21,10 @@ Use classes and imperative orchestration **only** at the outer shell (controller
 
 ## 3. Hard Quantitative Quality Limits
 
+Ограничения на размер функции и длину файла, сложность и дублирование проверяй по таблице и правилам репозитория. Сначала найди реализацию, которую можно переиспользовать.
+
+**Before delivery:** Turn each business invariant into an observable outcome. For a bug, reproduce it first and run the regression before and after. Test happy path, invalid input and exact boundaries. For mutable data include retries, partial failure and concurrent operations as applicable. Use an independent expected result. Format only touched code with the project formatter. Review the diff for duplicated business rules and dead paths. Run all required commands from the project and CI, including the full gate in rules/07. Never substitute a passing lint check for behavior or mark unavailable checks green.
+
 Enforce these thresholds via linters/CI (adjust slightly only when a language's idiomatic tooling has an established equivalent):
 
 | Metric | Target Limit | Why It Matters |

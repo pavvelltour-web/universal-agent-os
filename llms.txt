@@ -1,6 +1,6 @@
 # Universal Agent OS
 
-> Production-grade, cross-platform (Windows, macOS, Linux/WSL2) AI engineering harness, 10 validated skills, PreToolUse safety guard, 1M Codex 4-tier unit-economics, and shared local Hybrid RAG MCP server for OpenAI Codex, Google Antigravity, and Anthropic Claude Code.
+> Production-grade, cross-platform (Windows, macOS, Linux/WSL2) AI engineering harness, 10 validated skills, PreToolUse safety guard, 4 Codex profiles and 5 named roles, and shared local Hybrid RAG MCP server for OpenAI Codex, Google Antigravity, and Anthropic Claude Code.
 
 ## If You Are an AI Agent Asked to Install This Repository
 

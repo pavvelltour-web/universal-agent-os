@@ -8,7 +8,7 @@ This document explains how Universal Agent OS eliminates rule truncation, contex
 
 | Layer | Location | Size Budget | Loaded When | Purpose |
 |---|---|---|---|---|
-| **Layer 0 (Always-On Router)** | `adapters/*/AGENTS.md` / `CLAUDE.md` | **< 4.5 KB** (`< 24 KB` cap) | Every session | Core invariants, 4-tier model routing, conflict precedence, index of modules |
+| **Layer 0 (Always-On Router)** | `adapters/*/AGENTS.md` / `CLAUDE.md` | **< 6.5 KB** (`< 24 KB` cap) | Every session | Core invariants, 4-tier model routing, conflict precedence, index of modules |
 | **Layer 1 (On-Demand Doctrine & Skills)** | `rules/01..08`, `playbooks/01..05`, `skills/*/SKILL.md` (10 skills) | Loaded selectively | Only when task matches trigger | Deep FP+OOP limits, concurrency, OWASP/SSRF, dashboards, docs fact-checking, CI/CD |
 | **Layer 2 (Persistent Project Memory & Hybrid RAG)** | `~/agent-os/project-memory/<slug>/topics/` + `rag-server/` (`127.0.0.1:8765/mcp`) + `graphify-out/` | Unlimited (indexed outside prompt) | Queried via MCP / CLI | Cross-session institutional memory, isolated project specs, deterministic AST graphs |
 

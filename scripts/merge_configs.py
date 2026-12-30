@@ -37,7 +37,7 @@ CODEX_MCPS: dict[str, str] = {
 def backup_file(path: Path) -> Path | None:
     if not path.exists():
         return None
-    ts = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    ts = dt.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     bak = path.with_name(f"{path.name}.bak-{ts}")
     shutil.copy2(path, bak)
     return bak
@@ -108,14 +108,19 @@ def merge_codex_toml_text(original: str, include_rag: bool = True) -> str:
 
 
 def merge_codex_config(path: Path, include_rag: bool = True, dry_run: bool = False) -> str:
+    from codex_roles import install_roles
+
     existing = path.read_text(encoding="utf-8-sig") if path.exists() else ""
     merged = merge_codex_toml_text(existing, include_rag=include_rag)
     if dry_run:
-        return f"[dry-run] would update {path}"
+        return f"[dry-run] {path}\n{install_roles(path, merged, True)}"
     path.parent.mkdir(parents=True, exist_ok=True)
-    bak = backup_file(path)
-    path.write_text(merged, encoding="utf-8", newline="\n")
-    return f"updated {path}" + (f" (backup: {bak.name})" if bak else "")
+    status = f"unchanged {path}"
+    if existing != merged:
+        bak = backup_file(path)
+        path.write_text(merged, encoding="utf-8", newline="\n")
+        status = f"updated {path}" + (f" (backup: {bak.name})" if bak else "")
+    return f"{status}\n{install_roles(path, merged, False)}"
 
 
 def _load_json_dict(path: Path) -> dict[str, Any]:
@@ -217,6 +222,8 @@ def main() -> None:
     p_codex.add_argument("--with-rag", action="store_true")
     p_codex.add_argument("--dry-run", action="store_true")
 
+    sub.add_parser("remove-roles").add_argument("--path", required=True)
+
     p_agy_mcp = sub.add_parser("agy-mcp")
     p_agy_mcp.add_argument("--path", required=True)
     p_agy_mcp.add_argument("--with-rag", action="store_true")
@@ -244,6 +251,10 @@ def main() -> None:
     args = parser.parse_args()
     if args.cmd == "codex":
         print(merge_codex_config(Path(args.path).expanduser(), include_rag=args.with_rag, dry_run=args.dry_run))
+    elif args.cmd == "remove-roles":
+        from codex_roles import remove_roles
+
+        print(remove_roles(Path(args.path).expanduser(), False))
     elif args.cmd == "agy-mcp":
         print(merge_agy_mcp(Path(args.path).expanduser(), include_rag=args.with_rag, dry_run=args.dry_run))
     elif args.cmd == "agy-skills":
