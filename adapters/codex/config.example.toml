@@ -7,14 +7,14 @@
 #   a `configWarning` in `codex app-server` and silently reverts context to 200k-272k!
 #
 # TIP: Run `codex models` or inspect `~/.codex/models_cache.json` to confirm the exact
-#      model slugs available on your OpenAI plan and update only the 4 profiles below.
+#      model slugs available on your OpenAI plan and update the profiles below and rerun setup to sync the five named roles.
 
 model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 model_verbosity = "medium"
 model_reasoning_summary = "concise"
 
-# Lock 1,000,000-token context window globally (inherited by all project workspaces)
+# Request a larger context. Runtime limits depend on the model and client.
 model_context_window = 1000000
 model_auto_compact_token_limit = 900000
 tool_output_token_limit = 16000

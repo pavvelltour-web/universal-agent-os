@@ -7,6 +7,7 @@ Windows, macOS, and Linux/WSL.
 from __future__ import annotations
 
 import json
+import os
 import platform
 import re
 import shutil
@@ -76,6 +77,17 @@ def check_antigravity() -> None:
         _status_line("MISS", "Antigravity mcp_config.json", f"missing {mcp_path}")
 
 
+def check_roles(path: Path, raw: str) -> None:
+    from codex_roles import install_roles
+
+    try:
+        report = install_roles(path, raw, True)
+    except (OSError, ValueError, KeyError, TypeError):
+        _status_line("WARN", "Codex roles", "Unable to read profiles or role files.")
+        return
+    _status_line("OK" if report == "Codex roles: 5 unchanged" else "WARN", "Codex roles", report)
+
+
 def check_codex() -> None:
     print("\n=== 3. OpenAI Codex Config, 1M Context & Profiles ===")
     agents_md = HOME / ".codex" / "AGENTS.md"
@@ -103,6 +115,7 @@ def check_codex() -> None:
     else:
         _status_line("WARN", "Codex Root Context Window", "stock default (run install script to set 1M / 900k)")
 
+    check_roles(cfg_path, raw)
     profiles = re.findall(r"(?m)^\[profiles\.([A-Za-z0-9_-]+)\]", raw)
     _status_line("OK" if profiles else "WARN", "Codex Profiles", ", ".join(profiles) if profiles else "none configured")
 
@@ -121,7 +134,8 @@ def check_claude() -> None:
 
 def check_rag_health() -> None:
     print("\n=== 5. Local Hybrid RAG MCP Server (Optional Full Profile) ===")
-    url = "http://127.0.0.1:8765/health"
+    port = int(os.environ.get("RAG_PORT", "8765"))
+    url = f"http://127.0.0.1:{port}/health"
     t0 = time.perf_counter()
     try:
         with urllib.request.urlopen(url, timeout=3) as resp:
@@ -133,7 +147,7 @@ def check_rag_health() -> None:
             f"{ms}ms | chunks={payload.get('total_chunks')} | files={payload.get('indexed_files')} | providers={payload.get('providers')}",
         )
     except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):
-        _status_line("INFO", "RAG Daemon /health", "not running on 127.0.0.1:8765 (expected in Lite profile)")
+        _status_line("INFO", "RAG Daemon /health", f"not running on 127.0.0.1:{port} (expected in Lite profile)")
 
 
 def main() -> None:

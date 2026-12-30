@@ -13,12 +13,11 @@ $RagDataDir = if ($env:RAG_DATA_DIR) { $env:RAG_DATA_DIR } else { Join-Path $Age
 Write-Host "=== Uninstalling Universal Agent OS (Windows) ===" -ForegroundColor Yellow
 
 # Stop running local RAG daemon process if active
-Get-CimInstance Win32_Process -Filter "Name LIKE 'python%'" -ErrorAction SilentlyContinue |
-  Where-Object { $_.CommandLine -and $_.CommandLine -like "*server.py*--serve*" } |
-  ForEach-Object {
-    Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
-    Write-Host "  Stopped local RAG daemon (PID $($_.ProcessId))"
-  }
+. (Join-Path $PSScriptRoot "rag-process.ps1")
+Stop-UniversalRag -RagDir (Join-Path $RepoDir "rag-server")
+if (Get-Command python -ErrorAction SilentlyContinue) {
+  & python (Join-Path $PSScriptRoot "merge_configs.py") remove-roles --path (Join-Path $HOME ".codex\config.toml")
+} else { Write-Warning "Python unavailable. Keeping Codex role files." }
 
 $VbsPath = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Startup\Start-Universal-Agent-RAG.vbs"
 if (Test-Path $VbsPath) {

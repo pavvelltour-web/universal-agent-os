@@ -34,4 +34,4 @@ known-first-party = ["chunker", "corpus", "engine", "manifest", "scrubber", "ser
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "../scripts"]

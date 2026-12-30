@@ -35,7 +35,25 @@ Codex reads `~/.codex/AGENTS.md` globally, merges project-local `AGENTS.md`, dis
    ```bash
    bash ~/agent-os/universal-agent-os/scripts/install-local-exclude.sh /path/to/repo
    ```
-6. Verify zero warnings and active 1M context:
+6. Verify the requested window, profiles and role files. Check actual capacity in a live session.
    ```bash
    python3 ~/agent-os/universal-agent-os/scripts/doctor.py
    ```
+
+## Named roles
+
+Use the installer for both Lite and Full. For a manual install, run `python scripts/merge_configs.py codex --path "$HOME/.codex/config.toml" --dry-run` from the checkout, then remove `--dry-run` to apply. Add `--with-rag` for Full. The installer options `--no-codex-config` and `-NoCodexConfig` skip both the TOML merge and role creation.
+
+| Role | Profile | Assignment |
+|---|---|---|
+| `uaos_fast` | fast | File lookup and log triage |
+| `uaos_worker` | worker | Investigate dependencies and tests |
+| `uaos_builder` | builder | Implement and test a bounded change |
+| `uaos_critic` | critic | Independent review in a fresh context |
+| `uaos_watch` | fast | Observe a specific revision or task |
+
+Use Python 3.11+ or install `tomli` on Python 3.10. Roles follow your profiles. Check the model names against your account. Restart Codex and open a new thread. Where supported, `codex debug prompt-input` can confirm role descriptions locally. Keep prompt output private.
+
+A role defines instructions and a model preference. Your client controls permissions, delegation and effective limits. Read-only instructions alone do not enforce isolation. [Codex subagent documentation](https://developers.openai.com/codex/subagents/).
+
+Run `python scripts/doctor.py` and look for `Codex roles: 5 unchanged`. A conflict can indicate a manual edit, a link or a profile missing its model or effort. Inspect it before changing anything. Setup backs up managed files before refreshing them. Uninstall removes only unmodified generated role files and retains config.toml.

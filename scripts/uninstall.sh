@@ -48,6 +48,12 @@ if [ -e "$AGY_PLUGIN" ]; then
   echo "  Removed Antigravity plugin: $AGY_PLUGIN"
 fi
 
+if command -v python3 >/dev/null 2>&1; then
+  python3 "$REPO_DIR/scripts/merge_configs.py" remove-roles --path "$HOME/.codex/config.toml"
+else
+  echo "Python 3 unavailable. Keeping Codex role files."
+fi
+
 # Remove symlinked routers ONLY if owned by Universal Agent OS
 unlink_if_owned "$HOME/.codex/AGENTS.md"
 unlink_if_owned "$HOME/.claude/CLAUDE.md"

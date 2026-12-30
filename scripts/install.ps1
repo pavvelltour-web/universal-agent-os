@@ -13,7 +13,7 @@
 param(
   [ValidateSet("lite", "full")]
   [string]$Profile = "lite",
-  [string]$Targets = "all",
+  [string[]]$Targets = @("all"),
   [switch]$Gpu,
   [switch]$NoCodexConfig,
   [switch]$DryRun
@@ -28,7 +28,7 @@ $RagDataDir = if ($env:RAG_DATA_DIR) { $env:RAG_DATA_DIR } else { Join-Path $Age
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 function Has-Target([string]$Name) {
-  return ($Targets -eq "all") -or (("," + $Targets.ToLower() + ",").Contains("," + $Name.ToLower() + ","))
+  return ($Targets -contains "all") -or ((($Targets -join ",") -split ",") -contains $Name)
 }
 
 function Write-Utf8NoBom([string]$Path, [string]$Content) {
@@ -57,7 +57,7 @@ function Find-Python {
         if ($code -eq 0 -and $resolved -and (Test-Path $resolved.Trim())) {
           return $resolved.Trim()
         }
-      } catch { }
+      } catch { Write-Verbose "Python candidate unavailable. Trying next interpreter." }
     }
   }
   throw "Python 3.10+ not found on PATH. Install Python from https://python.org or 'winget install Python.Python.3.12'."
@@ -70,12 +70,9 @@ function Ensure-Junction([string]$LinkPath, [string]$TargetPath) {
   }
   if (Test-Path $LinkPath) {
     $item = Get-Item $LinkPath -Force
-    if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
-      cmd /c rmdir "$LinkPath" | Out-Null
-    } else {
-      $bak = "$LinkPath.bak-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
-      Move-Item $LinkPath $bak -Force
-    }
+    if ($item.LinkType -eq 'Junction' -and $item.Target -contains $TargetPath) { return }
+    $bak = "$LinkPath.bak-$(Get-Date -Format 'yyyyMMdd-HHmmss-fffffff')"
+    Rename-Item -LiteralPath $LinkPath -NewName (Split-Path $bak -Leaf)
   }
   New-Item -ItemType Junction -Path $LinkPath -Target $TargetPath | Out-Null
 }
@@ -88,10 +85,11 @@ function Sync-File([string]$Src, [string]$Dst, [switch]$Backup) {
   $parent = Split-Path $Dst -Parent
   if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
   if ($Backup -and (Test-Path $Dst)) {
-    $bak = "$Dst.bak-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+    if ((Get-FileHash -LiteralPath $Src).Hash -eq (Get-FileHash -LiteralPath $Dst).Hash) { return }
+    $bak = "$Dst.bak-$(Get-Date -Format 'yyyyMMdd-HHmmss-fffffff')"
     Copy-Item $Dst $bak -Force
   }
-  Copy-Item $Src $Dst -Force
+  Copy-Item -LiteralPath $Src -Destination $Dst -Force
 }
 
 $PythonExe = Find-Python
@@ -217,11 +215,8 @@ if ($Profile -eq "full") {
   if ($DryRun) {
     Write-Host "  [dry-run] would stop existing RAG daemon, install rag-server venv, run --index-core, and start Windows Startup launcher"
   } else {
-    # Stop any existing local RAG server process BEFORE indexing to prevent Qdrant exclusive lock errors
-    Get-CimInstance Win32_Process -Filter "Name LIKE 'python%'" -ErrorAction SilentlyContinue |
-      Where-Object { $_.CommandLine -and $_.CommandLine -like "*server.py*--serve*" } |
-      ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-    Start-Sleep -Milliseconds 500
+    . (Join-Path $PSScriptRoot "rag-process.ps1")
+    Stop-UniversalRag -RagDir $RagDir
 
     New-Item -ItemType Directory -Path (Join-Path $RagDataDir "models") -Force | Out-Null
     $ProjCfg = Join-Path $RagDataDir "projects.json"

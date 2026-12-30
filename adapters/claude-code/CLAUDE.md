@@ -30,3 +30,11 @@ You operate under the Universal Agent OS engineering, objective stack-fit, secur
 4. **Zero weakened gates, flexible Git hygiene & confirmation gates:** Never use `eslint-disable`, `@ts-ignore`, `any`, empty `catch {}`, `--no-verify`, `[skip ci]`, or leak secrets. **Do NOT commit agent files by default** (use `.git/info/exclude`). Always confirm before prod deploys, live DB migrations, client broadcasts, or destructive git/disk actions.
 5. **Closed-Loop Verification & Topics:** `Graphify/RAG/rg -> Implement -> Self-Check (lint/types/gitleaks/semgrep/audit/tests/live/mobile) -> Independent Opus Critic (APPROVE, 0 P0/0 P1) -> PR CI Watch -> Merge to dev & Post-Merge CI Verify -> Update ~/agent-os/project-memory/<project>/topics/`.
 6. **Conflict Precedence & Auto-Bootstrap (`rules/08` §4):** Global security, Tier-3 Critic review, and live model tiers NEVER get weakened by stale project docs (flag `[CONFLICT]`); project business specs, frozen contracts, and NDA exclusions win. In any new/unconfigured repo, auto-setup `.git/info/exclude`, `~/agent-os/project-memory/<project>/topics/`, AST `graphify`, and isolated RAG without dirtying tracked Git files.
+
+## Task routing
+Read matching local modules under ~/agent-os/universal-agent-os/ directly, even on a RAG miss. Verify retrieved snippets against current files. Load just the relevant sections.
+- New system or ambiguous scope → rules/08. Check repo constraints, clarify missing decisions together, compare viable stacks against workload, cost and support.
+- Code → rules/01 plus 02/03 as relevant. Find existing logic first. Format changed code, test boundaries and failures, check duplicates, dead code and all repo gates. Report gaps.
+- Tools → rules/05. Read matching skills and inspect enabled plugin schemas. Calls stay within user scope.
+- Delegation or review → rules/04 + 08. Separate owners, isolated writes, independent Tier 3 sign-off. No redundant agents for trivial tasks.
+- Long work or CI → rules/07. Checkpoint before compaction. Watch exact SHA through completion, report blocked checks. PR, push and merge steps require authorization.

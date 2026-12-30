@@ -22,7 +22,7 @@ Options:
   --profile lite|full          Install Lite (rules/skills/hooks/1M Codex, 0 RAM) or Full (+ Local Hybrid RAG MCP). Default: lite
   --targets list               Comma-separated: all | antigravity,codex,claude. Default: all
   --gpu                        Install NVIDIA CUDA extra (onnxruntime-gpu) for Full profile on Linux
-  --no-codex-config            Do not modify ~/.codex/config.toml
+  --no-codex-config            Skip Codex config.toml and named roles
   --dry-run                    Show planned actions without writing files
   -h, --help                   Show this help message
 EOF

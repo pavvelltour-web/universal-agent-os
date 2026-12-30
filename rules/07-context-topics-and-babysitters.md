@@ -11,6 +11,8 @@ Long multi-wave engineering projects fail when agents suffer context drift, forg
 
 ## 2. Project History Topics ("Топики истории проекта")
 
+Где хранить историю решений по проекту и что записывать после исправления ошибки. Record the decision and rationale, reproduction, regression test, verified revision, outstanding work and next action in the relevant topic below. Keep secrets and private data out. Before a handoff or compaction, check the actual remaining context when available. A requested window size may exceed the model limit. Save a checkpoint early. Restore from the project scope, then verify live files. Never pad context to fill the window.
+
 Maintain a compact, structured set of **Topic Files** so every future session, subagent, or RAG index inherits the full institutional memory of the project:
 
 - **Where to store Topics (respects Repo Mode in `rules/06`):**
@@ -49,11 +51,14 @@ Before asking a Critic to review, verify your own work ruthlessly:
 4. Check for any dummy test strings that could trip `gitleaks` (`'k'.repeat(24)` instead of `'vk-key-123'`).
 
 ### Stage 4 — Tier-3 Adversarial Critic Gate
-- Fresh read-only Tier-3 subagent (`pro` / `opus` / Codex `high`) checks all 8 audit dimensions.
+- Fresh read-only Tier-3 subagent (see rules/08 §2 for the live model and effort) checks all 8 audit dimensions.
 - Close EVERY `P0` and `P1` (and quick `P2`s), add regression tests, and re-run local verification until `VERDICT: APPROVE`.
 
 ### Stage 5 — Active Babysitter / Watchdog Protocol
-Never "push and walk away" or assume CI will pass:
+Apply the following Git actions only inside the authorized scope. Local-only work ends with local verification, review and topic updates. No automatic publishing, deploys or merges by inference.
+
+Use a single watcher per repo + PR + head SHA or task ID. Track pending checks, owner, last progress and deadline. Prefer completion events or one finite native watch. Rebind on a new SHA, ignore superseded successes, and verify the exact merge SHA. On timeout, cancellation, missing permissions, or a repeated identical failure, stop blind retries and report evidence to the coordinator. A monitor reports only. The coordinator handles fixes and authorized writes. Release watchers at completion.
+
 1. **PR CI Babysitter:** Immediately start watching all PR checks (`gh pr checks <n> --watch --interval 15`) as a background task (reactive wakeup — zero manual sleep polling!).
 2. **Automatic Failure Recovery:** If any check fails, immediately run `gh run view <id> --log-failed`, diagnose the true root cause, fix cleanly (never skip/weaken!), verify locally, push, and resume watching until **100% of checks pass**.
 3. **Post-Merge `dev` Babysitter:** After merging the PR into `dev`, pull `dev` (`--ff-only`), verify all ref invariants (`dev`, `main`, tags, frozen diff = 0), and watch the post-merge `push` CI runs on `dev` (`gh run watch <id> --exit-status`) until green before reporting completion.

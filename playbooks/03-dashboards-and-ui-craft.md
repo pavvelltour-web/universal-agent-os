@@ -41,6 +41,8 @@ Choose the chart that matches the analytical question — **never use 3D charts,
 
 ## 4. Complete UX State Coverage (Zero Half-Baked UI)
 
+Состояния интерфейса аналитической панели. Проверь загрузку, вид с данными, пустую выдачу, ошибку и частичный сбой. На каждом этапе проверь адаптивность и доступность, в том числе управление с клавиатуры.
+
 Every widget, chart, and table must explicitly implement all **5 states**:
 1. **Loading:** Layout-matching skeleton shimmer (zero layout shift / CLS).
 2. **Populated:** Crisp real/typed data with working filters, sort, and hover/focus tooltips.
